@@ -70,7 +70,7 @@ private theorem old_of_less {r a x y : ZFSet.{u}} (hy : y ∈ a) (h : less r a x
   · exact hp ▸ e.1
   · exact False.elim e
 
-/-- The predecessors of any member of Sξ are unchanged at all later stages. -/
+/-- The predecessors of a member of Sξ are the same at every later stage. -/
 theorem order_below {ξ θ : Ordinal.{u}} (le : ξ ≤ θ) {x y : ZFSet.{u}} (hy : y ∈ aux ξ) :
     ZFSet.pair x y ∈ order θ ↔ ZFSet.pair x y ∈ order ξ := by
   refine ⟨?_,fun h => order_mono le h⟩

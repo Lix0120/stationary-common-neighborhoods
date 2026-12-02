@@ -141,7 +141,7 @@ theorem countable_union_null (hu : ℵ₀ < κ) (f : ℕ → subsets S.ops S.car
   · intro l; rw [he]; exact (S.lifts l).fixed _
   · intro l n; rw [← hval n]; exact (S.lifts l).fixed _
 
-/-- The seed-ideal hypotheses (1)–(2) used by local extraction. -/
+/-- The seed-ideal hypotheses of Lemma 5.3(1)–(2) for local extraction. -/
 theorem localIdealProperties (hu : ℵ₀ < κ)
     (hnull : ∀ f : κ.ord.toType → subsets S.ops S.carrier_mem,
       graph (vertex κ) (fun x => subsetCode (vertex κ) (f x).1) ∈ W →
@@ -151,8 +151,8 @@ theorem localIdealProperties (hu : ℵ₀ < κ)
     fun a h => S.club_compl_null a h (Ordinal.toType_nonempty_iff_ne_zero.2 (mt Cardinal.ord_eq_zero.1 (aleph0_pos.trans hu).ne')),
     S.countable_union_null hu,S.diagonal_null,hnull⟩
 
-/-- Lemma 5.4 after closure of the model and of the tail forcing in the ambient
-extension. The dense family is defined by the actual values b_A. -/
+/-- Lemma 5.4. Under closure of the model and the tail forcing in the
+ambient extension, the values b_A give the closed dense family. -/
 theorem closedDense {μ : Cardinal.{u}} (hμ : μ ≤ κ) (hW : ClosedSequences W μ) (hsep : Separative Q)
     (hQ : ClosedBelow μ (univ : Set Q)) (hrep : ∀ q : Q, ∃ a, S.seedValue a = iota q) :
     let D := {a : subsets S.ops S.carrier_mem | a ∉ S.ideal ∧ S.seedValue a ∈ range (iota (P := Q))}

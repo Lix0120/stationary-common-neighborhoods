@@ -38,7 +38,7 @@ theorem normalEmbedding_moved :
   exact (congrArg (fun z => z ∈ N.j M₀.separationReplacement (ordinalRange hK) _ hK)
     (N.identity_eq M₀.separationReplacement (ordinalRange hK))).mp h
 
-/-- The (3.2) representation for the actual ultrapower embedding. -/
+/-- Equation (3.2) for the ultrapower embedding. -/
 theorem normalEmbedding_represent (a : target (normalUltrapower M₀ hK U hwf)) :
     ∃ f : InternalFunction M (vertex κ),
       valueAt (normalEmbedding M₀ hK U hwf ⟨graph (vertex κ) f.1,f.2⟩).1 (kappaSet κ) = a.1 :=

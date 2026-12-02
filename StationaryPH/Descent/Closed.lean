@@ -30,7 +30,7 @@ theorem lower_of_closed (hc : ClosedBelow (Order.succ Λ) (univ : Set P))
     ∃ p, ∀ j, p ≤ f j := lower_of_lt_closed hc (Order.lt_succ_iff.mpr hJ) f hf
 
 omit [Nonempty P] in
-/-- Closure is preserved on the conditions below a fixed condition. -/
+/-- The cone below a condition preserves closure under descending families. -/
 theorem closedBelow_cone (p₀ : P) (hc : ClosedBelow κ (univ : Set P)) :
     ClosedBelow κ (univ : Set (Iic p₀)) := by
   intro δ hδ hΛ f hf _

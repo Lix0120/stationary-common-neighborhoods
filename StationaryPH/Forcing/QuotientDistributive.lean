@@ -6,8 +6,8 @@ open Set Cardinal
 universe u
 variable {P Q I : Type u} [Preorder P] [Preorder Q] {κ : Cardinal.{u}}
 
-/-- The dense-open intersection in the quotient of a distributive forcing. The predicate
-`D i x s` says that `s` forces `x ∈ D i`. -/
+/-- Dense open intersections in the quotient of a distributive
+forcing. The relation `D i x s` is s ⊩ x ∈ Dᵢ. -/
 theorem quotient_dense_intersection (π : ForcingProjection Q P) (dis : Descent.Distributive κ Q)
     (small : #I < κ) {p₀ : P} (D : I → Q → P → Prop)
     (mono : ∀ i x s r, r ≤ s → D i x s → D i x r)

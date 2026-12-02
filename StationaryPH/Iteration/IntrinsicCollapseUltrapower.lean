@@ -79,7 +79,7 @@ private theorem hereditary_group (v : ZFCMinus V) (inf : ℵ₀ ≤ κ) (kV : or
     intro z hz; obtain ⟨⟨a,b⟩,rfl⟩ := ZFSet.mem_range.1 hz
     exact ZFSet.pair_mem_prod.2 ⟨ZFSet.pair_mem_prod.2 ⟨hc a,hc b⟩,hc (a-b)⟩
 
-/-- The normal ultrapower of the chosen weak κ-model supplies the embedding and both generics of Lemma 7.4. -/
+/-- The normal ultrapower of the weak κ-model gives an embedding and the two generic filters of Lemma 7.4. -/
 theorem intrinsic_collapse_ultrapower [Countable A] (v : ZFCMinus V) (pw : HasPowerSet V)
     (R : WeaklyCompactIn V κ) (hn : ν.IsRegular) (hu : ℵ₀ < ν) (hlt : ν < κ)
     (c : A ↪ ZFSet.{u}) (hc : ∀ a, c a ∈ ordinalSet κ) (coeff : ZFSet.range c ∈ V) (subV : groupSub c ∈ V) :

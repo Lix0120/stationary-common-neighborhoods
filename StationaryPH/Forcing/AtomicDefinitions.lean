@@ -66,7 +66,7 @@ private theorem realize_answerAt {α : Type} (hM : Transitive M) (ρ : α → M)
   simp only [answerAt,realize_exSets,Language.Formula.realize_inf,realize_isPair hM,realize_answer hM,
     extend,Sum.elim_inl,Sum.elim_inr]
 
-/-- Collect one relation for all the required answers at children of a fixed name. -/
+/-- Collection of the answers for the children of a fixed name into one relation. -/
 private theorem collect_answers (modM : ZFCMinus M) (rev : Bool) (d o b B : M) :
     ∃ g : M, Valid d.1 o.1 g.1 ∧ ∀ x ∈ B.1, ∀ q ∈ d.1,
       (∃ h : M, Valid d.1 o.1 h.1 ∧ Answer rev d.1 o.1 h.1 b.1 x q) →

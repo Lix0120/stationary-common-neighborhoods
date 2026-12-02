@@ -83,8 +83,8 @@ theorem checkedPositives {I : Type u} {d : I → ZFSet.{u}} (hd : Function.Injec
     exact ⟨fun ⟨⟨j,r⟩,hr,hg,hj⟩ => hj ▸ ⟨r,hg,hr⟩,fun ⟨r,hg,hr⟩ => ⟨(i,r),hr,hg,rfl⟩⟩
   exact hS ▸ hm
 
-/-- Lemma 5.3(2) without a second generic. Whether some (p,q) with p ∈ G forces
-κ ∈ j(σ)(ξ) is determined by a fixed ground relation and G. -/
+/-- Lemma 5.3(2). A relation in the ground model and G determine the
+indices ξ for which some (p,q) with p ∈ G forces κ ∈ j(σ)(ξ). -/
 theorem null_indices (hs : SameSubsets (vertex κ) A.W A.NG) (f : κ.ord.toType → A.algebra)
     (hf : graph (vertex κ) (fun i => subsetCode (vertex κ) (f i).1) ∈ A.W) :
     subsetCode (vertex κ) {i | f i ∈ A.ideal} ∈ A.W := by

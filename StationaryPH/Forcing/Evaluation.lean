@@ -20,7 +20,7 @@ theorem exists_tag_of_pair_mem_code (w : P → ZFSet.{u}) {b t : ZFSet.{u}} (x :
     obtain ⟨i,hi⟩ := ZFSet.mem_range.1 h
     exact ⟨i,ZFSet.pair_inj.1 hi⟩
 
-/-- Evaluation depends only on the ordinary set code of a name. -/
+/-- Names with the same set code have the same value. -/
 theorem val_eq_of_code_eq (w : P → ZFSet.{u}) (hw : Function.Injective w) (G : Set P)
     {x y : Name P} (he : x.code w = y.code w) : x.val G = y.val G := by
   induction x generalizing y with | mk ι x s ih =>
@@ -80,8 +80,8 @@ theorem extension_transitive (W : Set ZFSet.{u}) (w : P → ZFSet.{u}) (G : Set 
   cases τ with | mk ι a s =>
     exact ⟨a i,hereditaryNames_of_transitive W w hW ι a s hτ i,rfl⟩
 
-/-- The passage from generic local representatives to one name in the last paragraph
-of Lemma 3.1(2), using the atomic truth lemma and maximal-antichain mixing. -/
+/-- Lemma 3.1(2). The atomic truth lemma and mixing on a maximal
+antichain give one name from the local representatives. -/
 theorem small_name_of_generic_values [Preorder P] [OrderTop P] {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
     (w : P → ZFSet.{u}) (hw : Function.Injective w) (hP : HasHereditarySizeLE κ (ZFSet.range w))
     {T : Set (Name P)} (hT : HereditaryNames T) {τ : Name P} (hτ : τ ∈ T)

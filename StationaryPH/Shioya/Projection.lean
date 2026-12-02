@@ -5,7 +5,7 @@ open Set Cardinal Forcing
 universe u
 variable {κ : Cardinal.{u}} {P Q R : Type u} [PartialOrder P] [PartialOrder Q] [PartialOrder R]
 
-/-- Complete κ-closure, including the infimum of the empty sequence. -/
+/-- Infima of descending well-ordered sequences of size < κ. The empty sequence has the top element as its infimum. -/
 def CompletelyClosed (κ : Cardinal.{u}) (P : Type u) [PartialOrder P] : Prop :=
   ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I], #I < κ →
     ∀ f : I → P, Antitone f → ∃ p, IsGLB (range f) p

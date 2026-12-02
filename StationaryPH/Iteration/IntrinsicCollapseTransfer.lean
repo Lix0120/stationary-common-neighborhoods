@@ -7,7 +7,7 @@ open Set
 universe u
 variable {P Q : Type u}
 
-/-- Change the conditions of a name by e at every rank. -/
+/-- The image of a name under the map e on conditions, by recursion on rank. -/
 def Name.mapCondition (e : P → Q) : Name P → Name Q
   | .mk I child cond => .mk I (fun i => (child i).mapCondition e) (e ∘ cond)
 

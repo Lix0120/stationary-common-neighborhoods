@@ -63,7 +63,7 @@ private theorem history_mem_succ (α : Ordinal.{u}) : ∀ n : ℕ, graph (ω * �
       exact Closed.insert (level_closed _) (Closed.pairCode (level_closed _) ((ordinal_mem_level _ _).2 lt)
         (aux_omega_mul (Order.succ α) ▸ aux_mem_aux lt)) h
 
-/-- Jensen, Lemma 2.2. The auxiliary history below ξ is in Jα for ξ < ω·α. -/
+/-- Jensen, Lemma 2.2. For ξ < ωα the auxiliary history below ξ is in Jα. -/
 theorem graph_mem {α ξ : Ordinal.{u}} (h : ξ < ω * α) : graph ξ ∈ level α := by
   obtain ⟨β,hβ,n,rfl⟩ := decompose h
   exact level_mono (Order.succ_le_iff.2 hβ) (history_mem_succ β n)

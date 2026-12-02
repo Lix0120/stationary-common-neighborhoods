@@ -7,7 +7,7 @@ open Constructible (ordinal)
 universe u
 noncomputable section
 
-/-- Jα ⊆ L_(ω·α), and Jα and its hierarchy graph are in L_(ω·α+1). -/
+/-- Jα ⊆ L_(ωα). Both Jα and its hierarchy graph are in L_(ωα+1). -/
 theorem level_mem_godel (α : Ordinal.{u}) : level α ⊆ Constructible.level (ω * α) ∧
     levelGraph α ∈ Constructible.level (Order.succ (ω * α)) ∧
     level α ∈ Constructible.level (Order.succ (ω * α)) := by

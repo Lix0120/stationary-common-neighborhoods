@@ -71,8 +71,8 @@ theorem before_points {i j : Ordinal.{u}} : Before (point i) (point j) ↔ i < j
   rw [before_point]
   exact ⟨fun ⟨k,h,e⟩ => injective e ▸ h,fun h => ⟨i,h,rfl⟩⟩
 
-/-- The enumeration agrees below each infinite initial ordinal with its
-order isomorphism onto the square of that ordinal. -/
+/-- Below each infinite initial ordinal κ, the enumeration
+agrees with the order isomorphism onto κ × κ. -/
 theorem point_at_cardinal {κ : Cardinal.{u}} (hk : Cardinal.aleph0 ≤ κ) (i : κ.ord.toType) :
     point (Ordinal.typein (α := κ.ord.toType) (· < ·) i) =
       (Ordinal.typein (α := κ.ord.toType) (· < ·) ((pairing hk).symm i).1,Ordinal.typein (α := κ.ord.toType) (· < ·) ((pairing hk).symm i).2) := by

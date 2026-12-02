@@ -6,7 +6,7 @@ universe u
 noncomputable section
 namespace PredicateDelta
 
-/-- Interpret the extra predicate by the empty set in the pure language. -/
+/-- The empty set as the interpretation of the extra predicate in the pure language. -/
 def erase {ι : Type} : PredicateDelta ι → Delta ι
   | .pure φ => φ
   | .atom i => .mem i i

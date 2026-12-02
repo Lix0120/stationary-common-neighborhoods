@@ -8,7 +8,7 @@ variable {V N : Set ZFSet.{u}} {κ ν : Cardinal.{u}} {A : Type u} [AddCommGroup
 variable {B : Levy.WeakCompactModel V κ} {E : Levy.Embedding ν κ B.carrier.toSet N}
 variable {G : Set E.cut.P.Condition} {c : A ↪ ZFSet.{u}} {r : Set (Approx κ.ord.toType A)} {x : ZFSet.{u}}
 
-/-- The first lift for the weak model selected in Lemma 7.4. All forcing names are in the ambient U. -/
+/-- The first lift for the weak model in Lemma 7.4, with forcing names in U. -/
 theorem first_lift (a : AuxiliaryModel V ν κ B N E.cut.P G c r x) (v : ZFCMinus V) (hk : Levy.ordinalSet κ ∈ V)
     (hn : ν.IsRegular) (hu : ℵ₁ ≤ ν) :
     letI := Cardinal.toTypeOrderBot (aleph0_pos.trans_le (E.infinite.trans E.lt.le)).ne'

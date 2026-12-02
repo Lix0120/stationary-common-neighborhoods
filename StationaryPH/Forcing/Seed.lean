@@ -32,8 +32,8 @@ def preimageAlong (d R A : ZFSet.{u}) : ZFSet.{u} :=
 def OrdinalClosed (C k : ZFSet.{u}) : Prop :=
   ∀ d ∈ k, d.Nonempty → (∀ a ∈ d, ∃ b ∈ C, b ∈ d ∧ a ∈ b) → d ∈ C
 
-/-- The properties of an elementary lift with critical point κ used in the
-seed calculation. The operations and ordinal closure are evaluated on actual ZFC sets. -/
+/-- An elementary lift with critical point κ for the seed calculation.
+The set operations and ordinal closure are on ZFC sets. -/
 structure CriticalLift {K : Type u} (W : Set ZFSet.{u}) (v : K → ZFSet.{u}) where
   map : ZFSet.{u} → ZFSet.{u}
   fixed : ∀ a, map (v a) = v a

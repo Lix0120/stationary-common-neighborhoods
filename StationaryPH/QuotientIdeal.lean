@@ -57,7 +57,7 @@ structure CompleteOn (I : Order.Ideal A) (μ : Cardinal.{u}) : Prop where
   null_union : ∀ (J : Type u) (hs : #J < μ) (f : J → A), (∀ j, f j ∈ I) →
     (⟨⋃ j, (f j).1, union_mem J hs f⟩ : A) ∈ I
 
-/-- Lemma 5.1. The Boolean embedding is used as a bottom-preserving order embedding. -/
+/-- Lemma 5.1 for a bottom-preserving order embedding. -/
 theorem closedDense_of_quotient {μ : Cardinal.{u}} (I : Order.Ideal A) (hc : CompleteOn A I μ)
     {P : Type v} [PartialOrder P] [OrderBot P] (φ : IdealQuotient.Carrier I ↪o P)
     (hbot : φ (IdealQuotient.mk I ⊥) = ⊥) (E : Set P)

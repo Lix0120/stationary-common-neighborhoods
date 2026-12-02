@@ -93,7 +93,7 @@ theorem wellOrder (a : universeL.{u}) : ∃ o : universeL.{u}, o.1.IsOrdinal ∧
     exact ⟨k i,mem_ordinal.2 ⟨_,Ordinal.typein_lt_type r i,rfl⟩,
       pair_mem_graph.2 ⟨i,rfl,congrArg Subtype.val (e.apply_symm_apply _)⟩⟩
 
-/-- L satisfies ZFC without Power Set, with Collection and ordinal enumerations. -/
+/-- L satisfies ZFC⁻ with Collection and ordinal enumerations. -/
 theorem zfcMinus : ZFCMinus universeL.{u} := ⟨zfMinus,wellOrder⟩
 
 end

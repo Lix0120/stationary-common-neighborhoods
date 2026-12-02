@@ -46,7 +46,7 @@ private theorem realize_witness (p : Neighborhood) (m : ZFCMinus M) (ρ : α →
     apply (p.realize_formula m (extend ρ s) (.inl k) (.inl r) (.inl i) (.inl b) (.inr ()) hk c hr t hi B S hb hS).2
     exact H S ((code_subset ordinalValue_injective S B).1 (hS ▸ hsub)) bound (hS ▸ s.2)
 
-/-- The exact first-order interpretation of the two partition principles in a transitive model. -/
+/-- The first-order formulas for the two partition principles in a transitive model. -/
 theorem realize_principle (p : Neighborhood) (m : ZFCMinus M) (ρ : α → M) (k l d : α)
     (hk : (ρ k).1 = ordinalSet κ) (hl : (ρ l).1 = ordinalSet Λ) (hd : (ρ d).1 = ordinalSet μ) :
     (p.principle k l d).Realize ρ ↔

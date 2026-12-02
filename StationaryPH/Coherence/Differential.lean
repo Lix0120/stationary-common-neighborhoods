@@ -53,7 +53,7 @@ theorem face_face {J : Type*} [Preorder J] {n : ℕ} (s : Fin (n+2) ↪o J)
   simp only [Fin.succAbove]
   split_ifs <;> simp only [Fin.lt_def, Fin.le_def, Fin.val_succ, Fin.coe_castSucc] at * <;> omega
 
-/-- The coboundary of a coboundary is zero, including in degree zero. -/
+/-- The composite of two consecutive coboundaries is zero, also at degree zero. -/
 theorem d_d {K : Type u} [LinearOrder K] {n : ℕ} (Φ : Family K A n) : d (d Φ) = 0 := by
   funext ξ s
   exact sum_sum_faces (n := n+1) (fun i j => Φ ξ (face (face s i) j))

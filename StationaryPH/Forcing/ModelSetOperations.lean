@@ -77,7 +77,7 @@ private theorem coord_set (rev : Bool) (p : ZFSet.{u}) :
     coordOp rev p = ZFSet.sUnion ((ZFSet.sUnion p).sep (fun a => ∃ b ∈ ZFSet.sUnion p, p = swapPair rev a b)) := by
   cases rev <;> rfl
 
-/-- The graph of each coordinate operation, including its value on a set that is not a pair. -/
+/-- The graph of each coordinate operation on all sets, with its value outside the ordered pairs. -/
 def coordOperation (M : ZFCMinus W) (rev : Bool) : OperationFormula W (fun p _ => coordOp rev p) := by
   let φ : ∀ {α : Type}, α → α → α → Fml α := fun a p s => exIn s fun i b => swapPairF rev (i p) (i a) b
   have realize {α : Type} (ρ : α → W) (a p s : α) :

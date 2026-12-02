@@ -8,7 +8,7 @@ noncomputable section
 variable {P : Type u} [Preorder P] {M : Set ZFSet.{u}} {w : P → ZFSet.{u}}
 variable {δ α : Type}
 
-/-- A name lies in a set of names closed under subnames. -/
+/-- Every name is in a set of names closed under subnames. -/
 def isName (a d : α) : Fml α := exSets fun i f => isMem (i a) f ⊓ isNameFamily f (i d)
 
 theorem realize_isName (modM : ZFCMinus M) (m : PosetIn M w) (ρ : α → M) (a d : α)
@@ -24,8 +24,8 @@ theorem realize_isName (modM : ZFCMinus M) (m : PosetIn M w) (ρ : α → M) (a 
     obtain ⟨f,hb,h⟩ := modM.nameFamily w m.carrier b.1 b.2
     exact ⟨f,he ▸ hb,h⟩
 
-/-- Translate a membership formula into the formula defining its forcing relation.
-The same translation is used in the source and target of an elementary embedding. -/
+/-- The formula for the forcing relation of a membership formula. The
+translation is the same in the source and target of an elementary embedding. -/
 def forcingFormula : ∀ {n}, setLanguage.BoundedFormula δ n → ∀ {α : Type},
     (δ → α) → (Fin n → α) → α → α → α → Fml α
   | _, .falsum, _, _, _, _, _, _ => ⊥
@@ -88,7 +88,7 @@ theorem realize_forcingFormula (hw : Function.Injective w) (modM : ZFCMinus M) (
       obtain ⟨b,he⟩ := (realize_isName modM m (extend ρ c) (.inr ()) (.inl d) hd).1 hc
       exact (hI c b he).2 (H b)
 
-/-- The definability lemma with the parameters used in `DefinesForcing`. -/
+/-- The definability lemma for the parameters in `DefinesForcing`. -/
 def forcingDefinition {n : ℕ} (φ : Fml (Fin n)) : Fml (Fin n ⊕ Fin 3) :=
   forcingFormula φ Sum.inl Fin.elim0 (Sum.inr 1) (Sum.inr 2) (Sum.inr 0)
 

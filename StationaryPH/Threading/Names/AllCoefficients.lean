@@ -51,8 +51,8 @@ private abbrev K (κ : Cardinal.{0}) := κ.ord.toType
 variable {κ : Cardinal.{0}} [OrderBot (K κ)] {M : Set ZFSet.{0}} {w : Approx (K κ) Coefficients → ZFSet.{0}}
     {G : Set (Approx (K κ) Coefficients)}
 
-/-- In the R-generic extension the same family yields a nontrivial two-coherent
-family for each nonzero abelian group in the extension, including new groups. -/
+/-- In the R-generic extension, the same family gives a nontrivial
+two-coherent family for every nonzero abelian group in the extension. -/
 theorem generic_nontrivial_all_coefficients (hκ : κ.IsRegular) (hu : ℵ₁ < κ)
     (W : ZFCMinus M) (P : PosetIn M w) (hw : Function.Injective w) (gen : GenericOver M w G)
     (height : heightSets w ∈ M) (j : Position (K κ) ↪ ZFSet.{0}) (C : ∀ i, GroupIn M (CyclicGroup i))

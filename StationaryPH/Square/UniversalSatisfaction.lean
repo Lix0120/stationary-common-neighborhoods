@@ -12,7 +12,7 @@ namespace Satisfaction
 open PredicateDelta
 attribute [local irreducible] Auxiliary.part Expression.valueMatrix Satisfaction.matrix
 
-/-- Registers 1,…,n give the parameters; register zero is reserved for the predicate section. -/
+/-- Registers 1,…,n give the parameters. Register zero gives the predicate section. -/
 def assignment {n : ℕ} (v : Fin n → ZFSet.{u}) := graph (fun i : Fin n => natCode (i.val+1)) v
 
 def label {n : ℕ} (i : Fin n) := natCode.{u} i.val

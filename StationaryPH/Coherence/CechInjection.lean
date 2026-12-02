@@ -76,7 +76,7 @@ private theorem homotopy_eq (z : Cech.cocycles K A (n+1)) : d (homotopyFamily z)
   rw [onInitial_apply _ _ _ _ _ (fun j => succ_le_of_lt (hs j)),onInitial_apply _ _ _ _ _ (fun j => (hs j).le)]
   exact (integral_jump z.val s x hs).symm
 
-/-- Taking jumps is a left inverse to integration in every positive degree. -/
+/-- In every positive degree, the jump homomorphism is a left inverse to integration. -/
 theorem jumpHom_integralHom (c : Cech.cohomology K A (n+1)) :
     jumpHom (integralHom c) = c := by
   obtain ⟨z,rfl⟩ := QuotientAddGroup.mk'_surjective (Cech.coboundary (K := K) (A := A) n).range c

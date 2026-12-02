@@ -40,7 +40,7 @@ theorem d_corrected {F : ∀ {m}, Raw K (m+1) → K} (Φ : Family K A (n+1))
       rfl
     _ = _ := by rw [he]; abel
 
-/-- The support of a sum of `m` rows of support at most `k` has size at most `m k`. -/
+/-- The support of a sum of `m` rows, each of support at most `k`, has size at most `m * k`. -/
 theorem support_sum_le {ι : Type w} [Fintype ι] (Θ : Family K A n) (hΘ : ModFinite Θ 0)
     (t : ι → Raw K n) (a : ι → ℤ) {k : ℕ} (hk : ∀ i, (rawSupport Θ (t i)).ncard ≤ k) :
     {ξ : K | evaluate Θ ξ (∑ i, a i • of (t i)) ≠ 0}.encard ≤ (Fintype.card ι * k : ℕ) := by

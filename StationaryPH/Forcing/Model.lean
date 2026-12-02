@@ -10,7 +10,7 @@ structure Separation (W : Set ZFSet.{u}) : Prop where
   separate {α : Type} (φ : Fml (Unit ⊕ α)) (ρ : α → W) (a : W) :
     ∃ s : W, ∀ z : W, z.1 ∈ s.1 ↔ z.1 ∈ a.1 ∧ φ.Realize (Sum.elim (fun _ => z) ρ)
 
-/-- Collection with the two distinguished variables in the order input, witness. -/
+/-- Collection with the input as the first distinguished variable and the witness as the second. -/
 structure Collection (W : Set ZFSet.{u}) : Prop where
   collect {α : Type} (φ : Fml (Unit ⊕ (Unit ⊕ α))) (ρ : α → W) (a : W)
     (total : ∀ x : W, x.1 ∈ a.1 → ∃ y : W,
@@ -26,7 +26,7 @@ structure ZFMinus (W : Set ZFSet.{u}) extends Separation W, Collection W : Prop 
   union_mem {a : ZFSet.{u}} : a ∈ W → ZFSet.sUnion a ∈ W
   infinity : ZFSet.omega ∈ W
 
-/-- A transitive model of ZFC without Power Set, with Collection and ordinal enumerations. -/
+/-- A transitive model of ZFC⁻ with Collection and ordinal enumerations. -/
 structure ZFCMinus (W : Set ZFSet.{u}) extends ZFMinus W : Prop where
   wellOrder (a : W) : ∃ o : W, o.1.IsOrdinal ∧
     ∃ e : o.1.toSet ≃ a.1.toSet,
@@ -64,7 +64,7 @@ theorem realize_imageFormula {α : Type} (hW : Transitive W)
   simp only [eqv,Sum.elim_inl,Sum.elim_inr]
   exact ⟨fun ⟨z,hz,h⟩ => ⟨⟨z,hW a.2 hz⟩,hz,h⟩,fun ⟨z,hz,h⟩ => ⟨z.1,hz,h⟩⟩
 
-/-- Collection with every member of the collecting set a witness. -/
+/-- Collection in which every member of the collecting set is a witness. -/
 theorem strong_collection {α : Type} (hW : Transitive W) (hs : Separation W) (hc : Collection W)
     (φ : Fml (Unit ⊕ (Unit ⊕ α))) (ρ : α → W) (a : W)
     (R : W → W → Prop) (he : ∀ x y, φ.Realize (Sum.elim (fun _ => x) (Sum.elim (fun _ => y) ρ)) ↔ R x y)

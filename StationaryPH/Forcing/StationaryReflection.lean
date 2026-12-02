@@ -108,7 +108,7 @@ theorem SeedSystem.positive_stationaryOver {κ : Cardinal.{u}} {W : Set ZFSet.{u
   by_contra h
   exact ha (D.ideal.lower (show a ≤ bᶜ from fun x hx hC => h ⟨x,hx,hC⟩) (D.club_compl_null b hclub hne))
 
-/-- H(κ⁺)[G] contains every subset of the ground ordinal κ that is in V[G]. -/
+/-- Every subset of the ground ordinal κ in V[G] is in H(κ⁺)[G]. -/
 theorem subset_in_hereditaryExtension {κ : Cardinal.{u}} {V : Set ZFSet.{u}} {P : Type u}
     [Preorder P] [OrderTop P] {w : P → ZFSet.{u}} {G : Set P}
     (hu : ℵ₀ ≤ κ) (hw : Function.Injective w) (modV : ZFCMinus V) (pV : PosetIn V w)

@@ -41,8 +41,8 @@ private theorem mem_sUnion_subsetCode {I : Type u} (f : I → ZFSet.{u}) (S : Se
   exact ⟨fun ⟨y,hy,hz⟩ => by obtain ⟨i,hi,rfl⟩ := mem_subsetCode.1 hy; exact ⟨i,hi,hz⟩,
     fun ⟨i,hi,h⟩ => ⟨_,mem_subsetCode.2 ⟨i,hi,rfl⟩,h⟩⟩
 
-/-- In the second lift, the code of m is the union of the old entries and the rows
-with last vertex δ. In particular the master condition is in the target model. -/
+/-- In the second lift, the code of m is the union of the old entries
+and the rows with last vertex δ. Hence, m is in the target model. -/
 theorem material_master [NoMaxOrder K] {G : Set (Approx K A)} (high : ∀ a, ∃ p ∈ G, a ≤ p.height)
     (dir : DirectedOn (· ≥ ·) G) {H : Set (Thread (genericTwo G high))}
     (ht : ∀ a, ∃ t ∈ H, a ≤ t.height) (hd : DirectedOn (· ≥ ·) H) :

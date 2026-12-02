@@ -131,8 +131,8 @@ private theorem atomicSeparation (M : ZFCMinus W) {v f g : K → ZFSet.{u}} (hv 
     exact ⟨fun ⟨_,i,hi,hR⟩ => ⟨i,hR,hi⟩,fun ⟨i,hR,hi⟩ => ⟨ZFSet.mem_range.2 ⟨i,hi⟩,i,hi,hR⟩⟩
   exact he ▸ h
 
-/-- Separation and Replacement for the set operations and terms of §3.1 inside a transitive
-model of ZFC without Power Set. -/
+/-- Separation and Replacement for the set operations
+and terms of §3.1 in a transitive model of ZFC⁻. -/
 theorem ZFCMinus.separationReplacement (M : ZFCMinus W) : SeparationReplacement W :=
   { transitive := M.transitive, diff_mem := M.diff_mem, pair_mem := M.pair_mem, sUnion_mem := M.union_mem,
     range_mem := M.toZFMinus.graphRange_mem, prod_mem := M.prod_mem, image_mem := M.termImage_mem,

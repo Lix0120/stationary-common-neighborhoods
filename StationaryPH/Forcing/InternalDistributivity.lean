@@ -6,7 +6,7 @@ universe u
 noncomputable section
 variable {V : Set ZFSet.{u}} {P : Type u} [Preorder P] {w : P → ZFSet.{u}} {ν : Cardinal.{u}}
 
-/-- Every intersection of a sequence in V of δ < ν dense open sets is dense, if P is internally <ν-closed in V. -/
+/-- If P is <ν-closed in V, each sequence in V of δ < ν dense open sets has dense intersection in P. -/
 theorem PosetIn.internallyDistributive (m : PosetIn V w) (modV : ZFCMinus V) (hw : Function.Injective w)
     (cl : InternallyClosed V w ν) {δ : Ordinal.{u}} (hd : δ < ν.ord)
     (hdom : ZFSet.range (ordinalValue (K := δ.toType)) ∈ V) (R : V) (D : δ.toType → Set P)

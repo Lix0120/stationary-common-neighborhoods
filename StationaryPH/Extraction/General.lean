@@ -11,8 +11,8 @@ open scoped Cardinal
 
 universe u v
 
-/-- The recursion of Theorem 4.1. At stage `t`, the required indices are
-the members of `h t` below `t`. -/
+/-- At stage `t` of the recursion in Theorem 4.1,
+the required indices are in `h t` and below `t`. -/
 private theorem exists_sequence {J V : Type u} [LinearOrder J] [WellFoundedLT J]
     [DecidableEq V] (G : Finset V → Prop) (h₀ : G ∅) (r : V → V → Prop)
     (A : Set V) (h : J → Finset J)
@@ -92,8 +92,8 @@ private theorem exists_extension {V : Type u} {κ : Cardinal.{u}}
   rw [Finset.subtype_map_of_mem (fun _ hy => hHY hy)]
   exact ⟨hzB, hH, hbad⟩
 
-/-- Each finite set of indices has κ later requests. The corresponding distinct
-vertices are common neighbors of its image. -/
+/-- For each finite set of indices, the κ later stages assigned
+to the set give κ distinct common neighbors of its image. -/
 private theorem card_gamma_range {κ : Cardinal.{u}} {V : Type u}
     {C : Type v} {c : PairColoring V C} {i : C} (hV : #V = κ)
     (h : κ.ord.toType → Finset κ.ord.toType)
@@ -141,8 +141,8 @@ theorem extract_of_frequentSeq {κ : Cardinal.{u}} (hu : ℵ₀ < κ)
       exact ⟨z, hz, hnew, hext, fun hf y hy => hN y (by simpa [F', hf] using hy)⟩)
   exact ⟨range x, hsub, card_gamma_range (mk_ord_toType κ) h hs hx hedge⟩
 
-/-- Theorem 4.1. Every finite subset of `X` has κ common neighbors in `X`
-in the same color, including the empty subset. -/
+/-- Theorem 4.1. For every finite F ⊆ X, the set of common neighbors
+of F in X in color i has size κ. For F = ∅ the set is X. -/
 theorem common_neighbors {κ : Cardinal.{u}} (hu : ℵ₀ < κ)
     {I : Ideal κ.ord.toType} (hI : I.Uniform κ) (hc : I.Complete κ)
     (hd : I.ClosedDense) (c : PairColoring κ.ord.toType) :

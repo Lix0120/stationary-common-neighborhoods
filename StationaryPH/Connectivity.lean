@@ -22,7 +22,7 @@ noncomputable def increasingEnumeration {X : Set κ.ord.toType} (hX : #X = κ) :
       exact e.ordinal_type_le
   exact OrderIso.ofRelIsoLT (Classical.choice (Ordinal.type_eq.mp h))
 
-/-- The image of an ideal member under the increasing enumeration is in the ambient ideal. -/
+/-- The increasing enumeration maps each member of the ideal to a member of the ambient ideal. -/
 theorem image_enumeration_null {I : Ideal κ.ord.toType} (hκ : κ.IsRegular) (hu : ℵ₀ < κ)
     (hNS : ∀ S, ¬ Stationary S → I.Null S) {X : Set κ.ord.toType} (hX : #X = κ)
     {A : Set κ.ord.toType} (hA : I.Null A) :

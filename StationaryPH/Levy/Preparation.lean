@@ -96,7 +96,7 @@ private theorem preparation_mem (v : ZFCMinus V) (pw : HasPowerSet V) (hk : ℵ�
     simpa only [ZFSet.pair_eq_singleton] using v.pair_mem (pw _ hV) (pw _ hV)
   exact carrier_mem v pw dV v.empty_mem hh
 
-/-- ZFC minus Power Set in the generic extension by Coll(κ⁺,P(κ)ᵛ). -/
+/-- ZFC⁻ in the generic extension by Coll(κ⁺,P(κ)ᵛ). -/
 theorem preparation_model (v : ZFCMinus V) (pw : HasPowerSet V) (hk : ℵ₀ ≤ κ) (hV : ordinalSet κ ∈ V)
     (dV : ordinalSet (Order.succ κ) ∈ V) : let D := preparation v κ hk
     ∀ (G : Set D.Condition), GenericOver V D.code G → ZFCMinus (extension V D.code G) := by

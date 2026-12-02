@@ -1,6 +1,6 @@
 import StationaryPH.Forcing.Names
 
-/-! Atomic forcing for recursive names. The order q ≤ p means q extends p. -/
+/-! Atomic forcing for recursive names. Write q ≤ p if q extends p. -/
 
 namespace Forcing.Name
 

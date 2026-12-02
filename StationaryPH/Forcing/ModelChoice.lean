@@ -89,7 +89,7 @@ theorem ZFCMinus.uniformize (M : ZFCMinus W) (φ : Fml (Unit ⊕ (Unit ⊕ β)))
   · rintro rfl
     exact ⟨f x,rfl,hf x⟩
 
-/-- Choice functions for members of a family in a transitive model of ZFC minus Power Set. -/
+/-- Choice functions for members of a family in a transitive model of ZFC⁻. -/
 theorem ZFCMinus.choiceFunctions (M : ZFCMinus W) : NormalMUltrafilter.ChoiceFunctions W := by
   intro a ha
   let φ : Fml (Unit ⊕ (Unit ⊕ Unit)) := (exIn (Sum.inl ()) (fun _ _ => ⊤)).imp

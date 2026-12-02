@@ -73,7 +73,7 @@ private theorem quotient_bound [AddCommGroup A] [AddCommGroup B] (f : A →+ B) 
   rw [he]
   exact (QuotientAddGroup.eq_zero_iff _).mpr ⟨row Φ s ξ,rfl⟩
 
-/-- Degree one only uses a left inverse of the underlying injection. -/
+/-- In degree one, a left inverse of the underlying injection suffices. -/
 private theorem descend_one [AddCommGroup A] [AddCommGroup B] (f : A →+ B) (hf : Function.Injective f)
     (Φ : Family K A 1) (Ψ : Family K B 0) (h : ModFinite (d Ψ) (Family.map f Φ)) :
     ∃ Ξ : Family K A 0, ModFinite Φ (d Ξ) := by

@@ -70,7 +70,7 @@ private theorem code_imageName (a : D.algebra) : (D.imageName a).1.code D.r =
     (D.j ⟨(D.groundName a).1.code D.w,(D.groundName a).2⟩).1 := Classical.choose_spec
   (D.poset.image_is_name_of_collection D.j D.ground D.target.transitive D.imagePoset (D.groundName a))
 
-/-- The actual Q-name j(τ)_G used to define b_A. -/
+/-- The Q-name j(τ)_G in the definition of b_A. -/
 def tailName (a : D.algebra) : Name Q := (D.imageName a).1.sectionName D.π D.G
 
 theorem val_tailName (l : L) (a : D.algebra) : (D.tailName a).val (D.tail.filter l) =

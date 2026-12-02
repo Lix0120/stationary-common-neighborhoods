@@ -118,7 +118,7 @@ private theorem missing_neg {a b : Name R} (ih : ∀ i : a.index, ∀ j : b.inde
   obtain ⟨q,hq,hm⟩ := (A.side_iff a b _).1 H i (A.generic.up le.1 hs) _ le_rfl le.2
   exact A.matches_neg (ih i) hs hn q hq hm
 
-/-- Descent of atomic equality and forced inequality for the actual section names. -/
+/-- Descent of forced equality and inequality for the section names. -/
 theorem section_eq (a b : Name R) (ha : a.code A.r ∈ M) (hb : b.code A.r ∈ M) :
     A.Tracks (a.ForcesEq b) ((A.sectionOf a).ForcesEq (A.sectionOf b)) := by
   induction a generalizing b with
@@ -142,7 +142,7 @@ theorem section_eq (a b : Name R) (ha : a.code A.r ∈ M) (hb : b.code A.r ∈ M
       · exact A.missing_neg ih' hG he h
       · exact A.missing_neg rev hG he k
 
-/-- Descent of membership and forced nonmembership for the actual section names. -/
+/-- Descent of forced membership and nonmembership for the section names. -/
 theorem section_mem (a b : Name R) (ha : a.code A.r ∈ M) (hb : b.code A.r ∈ M) :
     A.Tracks (a.ForcesMem b) ((A.sectionOf a).ForcesMem (A.sectionOf b)) := by
   have ih (j : b.index) := A.section_eq a (b.child j) ha ((coordinates_mem A.model.transitive hb (b.pair_mem_code A.r j)).1)

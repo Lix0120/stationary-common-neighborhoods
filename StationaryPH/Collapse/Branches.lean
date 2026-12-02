@@ -42,7 +42,7 @@ private theorem history_node {a : I μ} (H : (levels (A := A) hμ hκ hm).Histor
     exact cut_eq (hdall j) ((congrArg (heightOf hμ hκ hm) (hs j)).trans (H.val j).eq_height.symm)
   exact ⟨⟨node,branch⟩,dif_neg (lt_irrefl a)⟩
 
-/-- Each branch on all levels below a has κ immediate choices at a, including when a is a limit. -/
+/-- Each branch below a has κ immediate successors at a, for successor and limit a. -/
 theorem levels_fiberCard (hu : ℵ₀ < κ) (hp : κ ^< κ ≤ κ) (hA : #A ≤ κ) (a : I μ)
     (H : (levels (A := A) hμ hκ hm).History a) : #((levels (A := A) hμ hκ hm).Fiber H) = #(K κ) := by
   let F := (levels (A := A) hμ hκ hm).Fiber H

@@ -138,7 +138,7 @@ private theorem eval_prev {ι : Type} (g a : Term ι) (ρ : ι → ZFSet.{u}) :
   refine (eval_substitute _ _ _).trans (congrArg previousTerm.eval ?_)
   funext i; fin_cases i <;> rfl
 
-/-- The matrix asserting that g computes S at a with value y is bounded. -/
+/-- The bounded matrix for g(a) = y in the recursion defining S. -/
 theorem bounded_history : Bounded (fun v : Fin 3 → ZFSet.{u} => valid (v 0) (v 1) ∧ v 2 = previous (v 0) (v 1)) := by
   have hdom : Bounded (fun v : Fin 3 → ZFSet.{u} => ∀ i ∈ v 1, ∃ p ∈ v 0, part false p = i) := by
     have base := simple_eq ((field false (Term.var (none : Option (Option (Fin 3))))).simple)

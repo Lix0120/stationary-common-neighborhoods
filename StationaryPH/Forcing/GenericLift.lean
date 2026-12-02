@@ -6,7 +6,7 @@ universe u
 noncomputable section
 variable {M N : Set ZFSet.{u}} {P R : Type u}
 
-/-- An elementary lift on the actual extensions with its action on all names. -/
+/-- An elementary lift between the generic extensions and its values on names. -/
 structure GenericLift (j : M ↪ₑ[setLanguage] N) (w : P → ZFSet.{u}) (v : R → ZFSet.{u})
     (G : Set P) (H : Set R) where
   embedding : extension M w G ↪ₑ[setLanguage] extension N v H

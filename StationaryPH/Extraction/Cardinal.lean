@@ -43,8 +43,8 @@ theorem Ideal.isRegular {I : Ideal κ.ord.toType} (hu : ℵ₀ < κ)
   obtain ⟨s,hs,hxs⟩ := hS x
   exact mem_iUnion.2 ⟨⟨s,hs⟩,hxs⟩
 
-/-- A schedule for the recursion in Theorem 4.1. Every finite request occurs
-at κ many stages strictly above every index in the request. -/
+/-- The schedule in Theorem 4.1. For each finite set of
+indices F there are κ stages above F assigned to F. -/
 theorem exists_schedule (hu : ℵ₀ < κ) :
     ∃ h : κ.ord.toType → Finset κ.ord.toType,
       ∀ a, #{t // h t = a ∧ ∀ j ∈ a, j < t} = κ := by

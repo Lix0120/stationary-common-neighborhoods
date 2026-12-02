@@ -33,7 +33,7 @@ private theorem sum_bound {κ a b : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
     (ha : a ≤ κ) (hb : b ≤ κ) : a + b ≤ κ :=
   (add_le_add ha hb).trans_eq (add_eq_self hκ)
 
-/-- Hereditary size of a name made of pairs (check s,p), for s ∈ S and p ∈ P. -/
+/-- The hereditary size of a name with tags (check s,p) for s ∈ S and p ∈ P. -/
 theorem SubsetName.hereditarySize [Top P] {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
     (w : P → ZFSet.{u}) {S : ZFSet.{u}} (v : K → ZFSet.{u}) (hv : ∀ k, v k ∈ S)
     (hS : HasHereditarySizeLE κ S) (hP : HasHereditarySizeLE κ (ZFSet.range w))

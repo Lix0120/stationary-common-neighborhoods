@@ -8,7 +8,7 @@ variable {κ : Cardinal.{u}} {M N : Set ZFSet.{u}} {P Q R : Type u}
     [PartialOrder P] [OrderTop P] [PartialOrder Q] [OrderTop Q] [PartialOrder R] [OrderTop R]
     (A : BooleanLift κ M N P Q R)
 
-/-- In M[G] closed under sequences of length <μ, the Boolean value preserves every such union. -/
+/-- For M[G] closed under sequences of length < μ, the Boolean map preserves unions of length < μ. -/
 theorem union_value {μ : Cardinal.{u}} (hμ : μ ≤ κ) (hW : ClosedSequences A.W μ)
     {J : Type u} (hJ : #J < μ) (f : J → A.algebra) :
     ∃ a : A.algebra, a.1 = ⋃ i, (f i).1 ∧ A.seedValue a = ⨆ i, A.seedValue (f i) := by

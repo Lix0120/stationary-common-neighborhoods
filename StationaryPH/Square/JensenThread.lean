@@ -7,7 +7,7 @@ open scoped Ordinal
 universe u
 noncomputable section
 
-/-- The tree on Q with a < b exactly when a is a limit point of C_b. -/
+/-- The order on Q given by a < b iff a is a limit point of C_b. -/
 structure CoherentSequence.Tree {K : Type u} [LinearOrder K] (C : CoherentSequence K) (Q : Set K) where
   val : K
   property : val ∈ Q
@@ -42,9 +42,9 @@ variable {κ : Cardinal.{u}}
 local notation "K" => κ.ord.toType
 local notation "ord" => Ordinal.typein (α := K) (· < ·)
 
-/-- The no-thread argument of Shelah–Stanley, Proposition 6.1. The maps are indexed
-by the coherent tree on Q; every chain of the tree carries the commuting elementary
-maps from Jensen's Lemma 6.4. -/
+/-- Shelah–Stanley, Proposition 6.1. The coherent tree on Q
+indexes the maps. On each chain the elementary maps of
+Jensen's Lemma 6.4 commute, giving the no-thread conclusion. -/
 theorem no_thread_of_elementary_maps
     (hr : κ.IsRegular) (hu : ℵ₀ < κ) (C : CoherentSequence K) (A Q : Set K) (hA : IsClub A)
     (regressive : ∀ a ∈ A, a ∉ Q → typeLT (C.row a) < ord a)

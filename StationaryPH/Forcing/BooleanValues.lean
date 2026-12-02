@@ -8,7 +8,7 @@ universe u v w
 noncomputable section
 variable {Q : Type u} [Preorder Q]
 
-/-- A family of filters through every condition, used to test Boolean values. -/
+/-- A family of filters with a member through each condition. -/
 structure FilterFamily (L : Type v) (Q : Type u) [Preorder Q] where
   filter : L → Set Q
   nonempty : ∀ l, (filter l).Nonempty

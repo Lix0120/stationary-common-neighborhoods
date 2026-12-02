@@ -20,7 +20,7 @@ variable (M : ZFCMinus m.toSet) (hk : kappaSet κ ∈ m.toSet)
 include hk in
 private theorem domain_mem : ZFSet.range (vertex κ) ∈ m.toSet := (range_eq_subsetCode _).symm ▸ hk
 
-/-- Evaluation of material representatives, including graphs of all functions in M. -/
+/-- Evaluation of a set in M at each index below κ. Every internal function on κ has a representative given by its graph. -/
 def rep (b : m.toSet) : InternalFunction m.toSet (vertex κ) :=
   InternalFunction.ofTerm M.separationReplacement (domain_mem hk) (.app (.param b.2) .input)
 

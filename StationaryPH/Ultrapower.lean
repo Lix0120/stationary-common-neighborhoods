@@ -49,8 +49,8 @@ theorem graph_piecewise (hM : SeparationReplacement M) (hK : ZFSet.range v ∈ M
 
 end InternalFunction
 
-/-- A normal M-ultrafilter. Decisions and normality are only required for sets
-and functions whose codes are in M. -/
+/-- A normal M-ultrafilter. Decisions are for subsets
+coded in M and normality is for functions coded in M. -/
 structure NormalMUltrafilter (M : Set ZFSet.{u}) {K : Type u} [LinearOrder K]
     (v : K → ZFSet.{u}) where
   filter : Filter K

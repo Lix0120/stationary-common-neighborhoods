@@ -16,7 +16,7 @@ def collapse (r : K → K → Prop) (h : WellFounded r) : K → ZFSet.{u} :=
     from WellFounded.fix_eq _ _ _]
   simp [ZFSet.mem_range]
 
-/-- On a transitive range, the map used to compute membership is the collapse. -/
+/-- On a transitive range, the membership map is the collapse. -/
 theorem collapse_eq {r : K → K → Prop} (h : WellFounded r) (f : K → ZFSet.{u})
     (hr : ∀ a b, r a b ↔ f a ∈ f b)
     (ht : ∀ a z, z ∈ f a → ∃ b, f b = z) (a : K) : collapse r h a = f a := by
@@ -38,7 +38,7 @@ def Hereditary (W : Set ZFSet.{u}) (v : K → ZFSet.{u}) (x : ZFSet.{u}) : Prop 
   ∃ S : Set K, subsetCode v S ∈ W ∧ ∃ f : S → ZFSet.{u}, Function.Injective f ∧
     graph (fun a : S => v a) f ∈ W ∧ (∃ a, f a = x) ∧ ∀ a z, z ∈ f a → ∃ b, f b = z
 
-/-- The external and internal transitive set used in the definition of hereditary size. -/
+/-- The external and internal transitive sets in the definition of hereditary size. -/
 theorem hereditary_iff {v : K → ZFSet.{u}} (hW : SetOperations W) {x : ZFSet.{u}} :
     Hereditary W v x ↔ ∃ t ∈ W, t.IsTransitive ∧ x ∈ t ∧
       ∃ S : Set K, subsetCode v S ∈ W ∧ ∃ f : S → ZFSet.{u}, Function.Injective f ∧

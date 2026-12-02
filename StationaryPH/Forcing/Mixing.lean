@@ -164,8 +164,8 @@ theorem exists_predense_antichain (D : Set P) (hd : ∀ p : P, ∃ q ≤ p, q �
   have hqA : q ∈ A := hA.2 hs (subset_insert _ _) (mem_insert _ _)
   exact hin q hqA ⟨q,le_rfl,le_rfl⟩
 
-/-- The mixing step of Lemma 3.1(2). Dense local equality to names in H(κ⁺)
-gives one name in H(κ⁺) forced equal to τ by the top condition. -/
+/-- Lemma 3.1(2). Mixing on an antichain of local equality conditions
+gives one name in H(κ⁺) forced equal to τ at the top condition. -/
 theorem exists_small_mix [OrderTop P] {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
     (w : P → ZFSet.{u}) (hw : Function.Injective w)
     (hP : HasHereditarySizeLE κ (ZFSet.range w)) (τ : Name P)

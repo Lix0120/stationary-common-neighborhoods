@@ -13,7 +13,7 @@ private abbrev last (δ : K) : Iic δ := ⟨δ,le_rfl⟩
 def addLast (Φ : Two (Iio δ) A) (Ψ : One (Iio δ) A) : Two (Iic δ) A := fun a b hab =>
   if hb : b.val < δ then Φ ⟨a.val,hab.trans hb⟩ ⟨b.val,hb⟩ hab else -Ψ ⟨a.val,hab.trans_le b.prop⟩
 
-/-- Observation 7.1. The extension is coherent exactly when its new rows give a trivializer. -/
+/-- Observation 7.1. The extension is coherent iff its new rows give a trivializer. -/
 theorem addLast_coherent_iff (Φ : Two (Iio δ) A) (hΦ : TwoCoherent Φ) (Ψ : One (Iio δ) A) :
     TwoCoherent (addLast Φ Ψ) ↔ Trivializes Φ Ψ := by
   constructor
@@ -74,7 +74,7 @@ theorem topThread_trivializes (Φ : Two (Iic δ) A) (hΦ : TwoCoherent Φ) : Tri
     subst b
     simp [topThread,ha,last]
 
-/-- Extend a one-family by zero on all new vertices. -/
+/-- Extension of a one-family by zero on the new vertices. -/
 def extendOne (Ψ : One (Iic δ) A) : One (Iic γ) A := fun a =>
   if h : a.val ≤ δ then Ψ ⟨a.val,h⟩ else 0
 

@@ -163,7 +163,7 @@ theorem GenericOver.atomicGeneric {W : Set ZFSet.{u}} {w : P → ZFSet.{u}} {G :
   ⟨hG.up,hG.dir,fun a ha b hb => hG.meets _ (hM a ha b hb) (a.memDeciders_dense b),
     fun a ha b hb => hG.meets _ (hE a ha b hb) (a.eqDeciders_dense b)⟩
 
-/-- The fragment of the definability lemma for atomic forcing used by the truth lemma. -/
+/-- Atomic definability for the truth lemma. -/
 structure AtomicDefinability (W : Set ZFSet.{u}) (w : P → ZFSet.{u}) : Prop where
   mem : ∀ a : Name P, a.code w ∈ W → ∀ b : Name P, b.code w ∈ W → subsetCode w (a.memDeciders b) ∈ W
   eq : ∀ a : Name P, a.code w ∈ W → ∀ b : Name P, b.code w ∈ W → subsetCode w (a.eqDeciders b) ∈ W
@@ -176,8 +176,8 @@ theorem GenericOver.atomic_mem_iff {W : Set ZFSet.{u}} {w : P → ZFSet.{u}} {G 
   have h := hG.atomicGeneric (T := T) hd.mem hd.eq
   exact h.mem_iff (hereditaryNames_of_transitive W w hW.transitive) ha hb
 
-/-- Lemma 5.2, with model closure under the atomic deciding sets and the
-canonical small names of Lemma 3.1(1) as explicit hypotheses. -/
+/-- Lemma 5.2 under closure of the models under atomic deciding
+sets and the canonical small names of Lemma 3.1(1). -/
 theorem same_subsets_generic_extensions [OrderTop P] {M N : Set ZFSet.{u}} {v : K → ZFSet.{u}}
     (hM : SeparationReplacement M) (hN : SeparationReplacement N)
     (hcM : CollapseClosed M v) (hcN : CollapseClosed N v)

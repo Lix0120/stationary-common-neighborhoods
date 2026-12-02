@@ -8,7 +8,7 @@ variable {K : Type u} [LinearOrder K]
 private theorem acc_mono {S T : Set K} (h : S ⊆ T) {a : K} (ha : Acc S a) : Acc T a :=
   ⟨ha.1,fun b hb => by obtain ⟨x,hx,h₁,h₂⟩ := ha.2 b hb; exact ⟨x,h hx,h₁,h₂⟩⟩
 
-/-- The usual square principle indexed just by nonzero limit ordinals. -/
+/-- Square on the nonzero limit ordinals. -/
 def OnLimits (κ : Cardinal.{u}) := ∃ row : κ.ord.toType → Set κ.ord.toType,
   (∀ b, Acc univ b → row b ⊆ Iio b) ∧
   (∀ b, Acc univ b → ∀ a < b, ∃ t ∈ row b, a < t) ∧

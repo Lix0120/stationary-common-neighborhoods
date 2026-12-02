@@ -50,7 +50,7 @@ theorem realize_exTag (modM : ZFCMinus M) (m : PosetIn M w) (ρ : α → M) (y :
   · rintro ⟨j,H⟩
     exact ⟨_,_,b.pair_mem_code w j,H⟩
 
-/-- A tag of b matchingTag a at the condition p. -/
+/-- A tag of b with condition t and child x such that p ≤ t and p forces a = x. -/
 def matchingTag (d o a b p : α) : Fml α := exTag b fun i x t =>
   hasEdge (i o) (i p) t ⊓ EqualityFormula.eqF (i d) (i o) (i a) x (i p)
 

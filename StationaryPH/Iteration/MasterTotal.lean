@@ -41,7 +41,7 @@ theorem holds_height_imp {T : Set (Name Q)} (b h : α) (B : Fml α) (ρ : α →
   · have huq := hu.trans (hs.trans hr)
     exact ⟨u,hu,test _ huq H (.inr rfl) (Name.forcesEq_trans he (Name.forcesEq_mono huq eqh))⟩
 
-/-- At each fixed pair of vertices the master has exactly one value at each argument. -/
+/-- For each pair of vertices, the row of the master condition is a function. -/
 theorem holds_total_of_entries [Finite α] (j : ForcedEmbedding W κ Q p) (ρ : α → j.T) {q : Q} (hq : q ≤ p)
     (s o h d : α) {H D : ZFSet.{u}} (eh : (ρ h).1.ForcesEq (check H) q) (ed : (ρ d).1.ForcesEq (check D) q)
     (hm : CheckedMembers (ρ s).1)

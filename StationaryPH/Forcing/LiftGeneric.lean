@@ -116,7 +116,7 @@ theorem lift_ground (a : M) (ha : a.1 ∈ extension M w G) :
   exact H.trans ((Name.val_eq_of_code_eq v hv _ hcode).trans (val_check (top_in_filter gH) _))
 
 include htop hv hM in
-/-- The lift sends the source generic filter to the target generic filter. -/
+/-- The image of the source generic filter under the lift is the target generic filter. -/
 theorem lift_generic (hG : subsetCode w G ∈ extension M w G) :
     (m.lift n j ops hN.transitive hω hcarrier e he horder hdef gG gH hg ⟨subsetCode w G,hG⟩).1 = subsetCode v H := by
   let τ : internalNames M w := ⟨genericTags.toName w,hM.genericCode_mem w (m.conditions ⊤) m.carrier⟩

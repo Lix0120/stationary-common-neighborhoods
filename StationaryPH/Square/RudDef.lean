@@ -5,8 +5,8 @@ open Set FirstOrder Forcing Forcing.SetFormula
 universe u
 noncomputable section
 
-/-- A bounded formula whose parameters may include the whole domain A. A free
-variable assigned none denotes A; a free variable assigned some i denotes p_i. -/
+/-- A bounded formula with the domain A as a possible parameter.
+The value at `none` is A and the value at `some i` is p_i. -/
 def Delta.toFml {α β : Type} (r : α → Option β) : Delta α → Fml β
   | .mem i j => match r i,r j with
     | none,_ => ⊥

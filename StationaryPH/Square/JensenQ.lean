@@ -47,9 +47,9 @@ theorem image_seeds {φ : predicateLanguage.Sentence} {B : ZFSet.{u}} {α β δ 
     · exact ⟨mark m.below,Or.inl rfl,m.sends⟩
     · exact ⟨⟨_,w.2.1⟩,Or.inr rfl,b⟩
 
-/-- Jensen's Lemma 6.4 for the four witness and hull conditions. At a limit
-point the inverse collapse has range the corresponding limit hull, carries
-the two marked parameters to the marks at α, and preserves the club row. -/
+/-- Jensen, Lemma 6.4 under the four witness and hull conditions. At a limit point
+the range of the inverse collapse is the limit hull. The inverse collapse
+maps the two marked parameters to the marks at α and preserves the club row. -/
 theorem WitnessHulls.limit {φ : predicateLanguage.Sentence} {B : ZFSet.{u}} {α β δ : Ordinal.{u}}
     (s : WitnessHulls φ B α β) (hlt : δ < α) (acc : Square.Acc (Hull.row β α (seeds B α)) δ) :
     ∃ γ : Ordinal.{u}, ∃ t : WitnessHulls φ B δ γ, ∃ j : (level γ).toSet ↪ₑ[setLanguage] (level β).toSet,

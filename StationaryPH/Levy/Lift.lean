@@ -95,7 +95,7 @@ theorem productGeneric {G : Set E.cut.P.Condition} {H : Set E.cut.Q.Condition}
     E.cut.iso (E.cut.iso_graph_mem (E.image_ground ▸ (E.j ⟨_,E.ground_mem⟩).2)) h
     (E.targetP.extension_zfc E.target E.cut.P.code_injective gN).separationReplacement
 
-/-- Equation (3.4), including the value on every ground name. -/
+/-- Equation (3.4) for every ground name. -/
 def lift {G : Set E.cut.P.Condition} {H : Set E.cut.Q.Condition}
     (gM : GenericOver M E.cut.P.code G) (gN : GenericOver N E.cut.P.code G)
     (h : GenericOver (extension N E.cut.P.code G) E.cut.Q.code H) :

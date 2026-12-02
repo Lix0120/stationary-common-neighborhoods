@@ -5,13 +5,13 @@ import StationaryPH.Coherence.Subdivision
 # Theorem 6.6
 
 `Chains.boundary_cone` gives (6.4). `Chains.boundary_subdivision` and
-`Chains.boundary_homotopy` give (6.5). `Chains.subdivision_flags` gives the expansion
-of `S[s]` into `(n+1)!` signed full-flag images for an `n`-family. The group of formal
-sums is free on all tuples. In a nondecreasing tuple, a repeated vertex has value zero,
-and its two equal faces have opposite signs (`Chains.evaluate_boundary`).
+`Chains.boundary_homotopy` give (6.5). By `Chains.subdivision_flags`,
+`S[s]` is the sum of the `(n+1)!` signed images of full flags for an `n`-family.
+The group of formal sums is free on all tuples. In a nondecreasing tuple,
+a repeated vertex has value zero and its two equal faces have opposite signs
+(`Chains.evaluate_boundary`).
 
-`trivial_of_ph` is the coherent-family assertion of Theorem 6.6. The identification
-with Čech cohomology is a separate comparison theorem.
+`trivial_of_ph` gives triviality. `CoverCech.ordinal_subsingleton_of_ph` gives Čech vanishing.
 -/
 
 namespace Coherence

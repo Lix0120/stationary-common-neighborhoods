@@ -30,7 +30,7 @@ private theorem fiberDense_dense (D : Set R) (hd : subsetCode A.r D ∈ M) (dens
   obtain ⟨r,_,hr,hg,hq⟩ := A.project_dense hd p (h ▸ A.generic.top_mem A.pP) (fun r _ => dense r) q (h ▸ le_rfl)
   exact ⟨(A.π r).2,hq,r,hr,hg,rfl⟩
 
-/-- The R-name of the generic filter corresponding to the ground G and a name for the next generic. -/
+/-- The R-name for the generic filter from G and a name for the second generic. -/
 def namedProduct (g : GenericFilterName (extension M A.w A.G) A.v S) : GenericFilterName M A.r S where
   mem s r := (A.π r).1 ∈ A.G ∧ g.mem s (A.π r).2
   mono h hp := ⟨hp.1,g.mono h hp.2⟩

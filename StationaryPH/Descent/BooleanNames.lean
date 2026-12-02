@@ -67,7 +67,7 @@ theorem positive_of_forced_restriction (b : κ.ord.toType → Λ.ord.toType → 
     exact (iota_le_iff _ _).2 ((assigned_nameOfValues _ _ _ _).1 ((forcesSubset_check_left _ _ _).1 ht _ (mem_subsetCode.2 ⟨a.val,a.2,rfl⟩)))
   exact iota_ne_bot q (bot_unique (h ▸ le))
 
-/-- A condition can decide every entry on a ground domain of cardinality ≤λ. -/
+/-- A single condition decides all entries on a ground domain of size ≤ λ. -/
 theorem decide_short_domain (hc : ClosedBelow (Order.succ Λ) (univ : Set Q))
     (f : Name Q) (ht : TotalOn f ⊤ κ Λ) {J : Type u} (hJ : #J ≤ Λ) (xs : J → κ.ord.toType) (q : Q) :
     ∃ r ≤ q, ∃ values : J → Λ.ord.toType, ∀ j, assigned f r (xs j) (values j) := by

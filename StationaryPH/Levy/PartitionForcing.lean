@@ -34,7 +34,7 @@ theorem Neighborhood.condition_of_generic (n : Neighborhood) (m : ZFCMinus V) (p
 private theorem stationaryOver_univ {T : Set κ.ord.toType} : StationaryOver Set.univ T ↔ Stationary T :=
   ⟨fun h C hc => h C trivial hc,fun h C _ hc => h C hc⟩
 
-/-- A condition in the generic filter forces the full coloring assertion of Theorem 1.1. -/
+/-- A condition in the generic filter forces the coloring assertion of Theorem 1.1. -/
 theorem theorem_1_1_forcing_condition (v : ZFCMinus V) (pw : HasPowerSet V) (R : WeaklyCompactIn V κ)
     (hν : ν.IsRegular) (hu : ℵ₀ < ν) (hlt : ν < κ) (hL : ℵ₀ ≤ Λ) (hl : Λ < ν) :
     let D := collapse v ν (aleph0_pos.trans_le hν.1) (ordinalSet ν) (ordinalSet κ)
@@ -50,7 +50,7 @@ theorem theorem_1_1_forcing_condition (v : ZFCMinus V) (pw : HasPowerSet V) (R :
   refine ⟨i,B,hW.symm ▸ trivial,fun S hS hs _ => ?_⟩
   simpa only [hW,Neighborhood.holds,stationaryOver_univ] using h S hS hs
 
-/-- A condition in the generic filter forces the full coloring assertion of Theorem 1.2. -/
+/-- A condition in the generic filter forces the coloring assertion of Theorem 1.2. -/
 theorem theorem_1_2_forcing_condition (v : ZFCMinus V) (pw : HasPowerSet V) (R : RamseyIn V κ)
     (hν : ν.IsRegular) (hu : ℵ₀ < ν) (hlt : ν < κ) :
     let D := collapse v ν (aleph0_pos.trans_le hν.1) (ordinalSet ν) (ordinalSet κ)

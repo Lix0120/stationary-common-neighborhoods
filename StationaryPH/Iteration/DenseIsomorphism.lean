@@ -58,8 +58,8 @@ private def rightProd (e : Fn μ κ ≃o E.tailCut.P.Condition) :
   toEquiv := (Equiv.refl _).prodCongr e.toEquiv
   map_rel_iff' := and_congr Iff.rfl e.le_iff_le
 
-/-- Equation (7.1) in M[G], for the actual coordinate of j(P). Only R and
-the coefficient set are needed as additional parameters of the weak model. -/
+/-- Equation (7.1) in M[G] at the coordinate of j(P), with R
+and the coefficient set as parameters of the weak model. -/
 theorem dense_isomorphism (v : ZFCMinus V) (hk : ordinalSet κ ∈ V)
     (hm : μ.IsRegular) (hr : κ.IsRegular) (pow : κ ^< κ ≤ κ) (c : A ↪ ZFSet.{u}) (small : #A ≤ κ)
     (inc : M ↪ₑ[setLanguage] hereditarySets V κ.ord.toType) (hi : ∀ x, (inc x).1 = x.1)

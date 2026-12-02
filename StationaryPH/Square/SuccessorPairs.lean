@@ -96,8 +96,8 @@ private theorem sigmaRow {α : Ordinal.{u}} (G z : (level α).toSet) :
   apply (h.choose_spec _).trans
   dsimp only; rw [Term.eval_app,Term.eval_orderedPair]; rfl
 
-/-- In the successor case, use the two rows of the smaller pairing on ωγ
-and on the final copy of ω. -/
+/-- At a successor level, the two rows of the smaller
+pairing are on ωγ and the final copy of ω. -/
 def successorCompression {γ : Ordinal.{u}} (nz : 0 < γ) (E : Enumeration γ) :
     Compression (Order.succ γ) γ := by
   let α := Order.succ γ

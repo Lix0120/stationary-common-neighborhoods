@@ -45,7 +45,7 @@ private def mapPrimitive (p : primitives (I.ι.f 0)) : primitives (J.ι.f 0) :=
       exact congrArg (fun a => component C.zero e.src (p.val.2 (π e.src)) - a)
         (component_res C.zero e.le (p.val.2 (π e.tgt)))))⟩
 
-/-- Naturality of the comparison with the Roos group, including a change of the index order. -/
+/-- Naturality of the comparison with the Roos group under a change of the index order. -/
 theorem naturality (w : H1 G) : C.map (h1EquivResolution I w) =
     h1EquivResolution J (mapOverH1 π f w) := by
   obtain ⟨z,rfl⟩ := QuotientAddGroup.mk'_surjective (coboundary G).range w

@@ -45,8 +45,8 @@ private theorem ground_eq_collapse {V : Set ZFSet.{u}} (v : ZFCMinus V) (hP : (D
   rw [mem_carrier,mem_carrier]
   exact ⟨fun h => ⟨v.transitive hP (mem_carrier.2 h),h.2⟩,fun h => ⟨trivial,h.2⟩⟩
 
-/-- In the Lévy extension, κ is the successor of ν, and both ordinals are regular.
-The proofs of initiality use the forcing preservation at each endpoint. -/
+/-- In the Lévy extension, κ = ν⁺ and both ordinals are regular. The
+initiality of ν and κ follows from preservation of regularity. -/
 theorem regular_successor_in_extension {V : Set ZFSet.{u}} (v : ZFCMinus V) (hκ : κ.IsInaccessible) (hlt : ν < κ)
     (hk : ordinalSet κ ∈ V) (hP : (D).carrier ∈ V) (G : Set (D).Condition) (gen : GenericOver V (D).code G) :
     let W := extension V (D).code G

@@ -92,7 +92,7 @@ theorem pattern_in_intermediate_extension (v : ZFCMinus V) (pw : HasPowerSet V) 
   exact H G gen clubs c hc
 
 
-/-- ZFC minus Power Set in the generic extension by the collapse in V. -/
+/-- ZFC⁻ in the generic extension by the collapse in V. -/
 theorem collapseExtensionModel (v : ZFCMinus V) (pw : HasPowerSet V) (hn : ℵ₀ ≤ ν)
     (hlt : ν < κ) (hκ : ordinalSet κ ∈ V) :
     let D := collapse v ν (aleph0_pos.trans_le hn) (ordinalSet ν) (ordinalSet κ)

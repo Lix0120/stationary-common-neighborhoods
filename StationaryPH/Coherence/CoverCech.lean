@@ -81,7 +81,7 @@ inductive Relation (X : Type u) [TopologicalSpace X] (A : Type v) [AddCommGroup 
   | refine {d : ℕ} {J : Type w} (z : Cycle.{u,v,w} X A d) (W : Cover X J) (r : Refines W z.cover) :
       Relation X A d (of z - of (z.pull W r))
 
-/-- Čech cohomology with locally constant coefficients, presented as the direct limit over open covers. -/
+/-- Čech cohomology with locally constant coefficients as the direct limit over open covers. -/
 abbrev cohomology (X : Type u) [TopologicalSpace X] (A : Type v) [AddCommGroup A] (m : ℕ) :=
   FreeAbelianGroup (Cycle.{u,v,w} X A m) ⧸ AddSubgroup.closure {g | Relation.{u,v,w} X A m g}
 

@@ -135,7 +135,7 @@ theorem cech_two_aleph_three (V₀ : ZFCMinus V) (pw : Levy.HasPowerSet V)
   have nonzero := cech_two_after_collapse V₀ pw hn hν hlt hk c coeff subV B G gen r gr ambient
   rwa [eqn] at nonzero
 
-/-- Over an ω-closed ground, the coefficient presentation may be chosen in the ground. -/
+/-- Over an ω-closed ground, there is a coefficient presentation in the ground model. -/
 theorem cech_two_of_closedOmega (V₀ : ZFCMinus V) (pw : Levy.HasPowerSet V) (closed : ClosedOmega V)
     (hlt : ℵ_ 2 < κ) (hk : Levy.ordinalSet κ ∈ V) :
     ∃ c : A.{u} ↪ ZFSet.{u}, ZFSet.range c ∈ V ∧ groupSub c ∈ V ∧

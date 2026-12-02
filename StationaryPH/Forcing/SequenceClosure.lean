@@ -6,7 +6,7 @@ open Set Cardinal FirstOrder Extraction Extraction.InternalSets SetFormula
 universe u
 noncomputable section
 
-/-- Closure of M under the sequences of length less than μ that are in V. -/
+/-- Closure of M under sequences in V of length < μ. -/
 def ClosedSequencesIn (V M : Set ZFSet.{u}) (μ : Cardinal.{u}) : Prop :=
   ∀ δ : Ordinal.{u}, δ < μ.ord → ∀ f : δ.toType → ZFSet.{u},
     (∀ i, f i ∈ M) → graph ordinalValue f ∈ V → graph ordinalValue f ∈ M
@@ -91,7 +91,7 @@ theorem closedSequences_ultrapower {κ μ : Cardinal.{u}} {M : Set ZFSet.{u}} (m
   choose g hg using hf
   exact graph_mem_ultrapower_of_representatives modM hK N ops hμ hd f g hg (hm δ hd _ (fun i => (g i).2))
 
-/-- All descending sequences of conditions of Q that are in N have lower bounds. -/
+/-- Every descending sequence in N of conditions in Q of nonzero length < μ has a lower bound in Q. -/
 def InternallyClosed {Q : Type u} [Preorder Q] (N : Set ZFSet.{u}) (w : Q → ZFSet.{u}) (μ : Cardinal.{u}) :=
   ∀ δ : Ordinal.{u}, 0 < δ → δ < μ.ord → ∀ f : δ.toType → Q,
     graph ordinalValue (w ∘ f) ∈ N → Antitone f → ∃ q, ∀ i, q ≤ f i

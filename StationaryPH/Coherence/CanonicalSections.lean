@@ -8,7 +8,7 @@ noncomputable section
 variable {K : Type u} [LinearOrder K] [OrderBot K] [WellFoundedLT K] [SuccOrder K] [NoMaxOrder K]
     [TopologicalSpace K] [OrderTopology K] {A : Type v} [AddCommGroup A] {n : ℕ}
 
-/-- A cochain on compact initial intervals. Only values on the intersection of a tuple are used. -/
+/-- Locally constant rows on K. For each tuple of compact initial intervals, the cochain value is the restriction of its row to the intersection. -/
 abbrev Rows (K : Type u) [TopologicalSpace K] (A : Type v) (m : ℕ) :=
   Raw K m → LocallyConstant K A
 

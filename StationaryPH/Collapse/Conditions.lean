@@ -48,7 +48,7 @@ noncomputable def Tree.codeIso [WellFoundedLT I] (T : Tree I)
     · rintro ⟨h,he⟩
       exact ⟨h,(T.code_res fiberCard h p.node).symm.trans (congrArg (T.code fiberCard) he)⟩
 
-/-- The collapse consists of partial functions on μ with domain of size less than μ. -/
+/-- The collapse conditions are partial functions on μ with domain of size < μ. -/
 structure Condition (μ : Cardinal.{u}) (K : Type u) where
   dom : Set μ.ord.toType
   small : #dom < μ

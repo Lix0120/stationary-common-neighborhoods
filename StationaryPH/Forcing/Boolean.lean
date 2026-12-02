@@ -69,7 +69,7 @@ theorem iota_dense (b : RegularOpen P) (hb : b ≠ ⊥) : ∃ p : P, iota p ≤ 
   by_contra! h
   exact hb ((RegularOpen.eq_bot_iff _).2 fun p hh => h p ((iota_le_iff p b).2 hh))
 
-/-- In a separative order, failure of p ≤ q has an extension incompatible with q. -/
+/-- If p ≰ q in a separative order, some extension of p is incompatible with q. -/
 def Separative (P : Type u) [Preorder P] : Prop :=
   ∀ (p q : P), ¬ p ≤ q → ∃ r ≤ p, ∀ s ≤ r, ¬ s ≤ q
 
@@ -114,8 +114,8 @@ theorem generic_value [OrderTop P] {w : P → ZFSet.{u}} (hw : Function.Injectiv
     obtain ⟨s,hs,hsq⟩ := h r hr
     exact ⟨s,hs,q,hsq,rfl⟩
 
-/-- A join of truth values holds exactly when the union of the corresponding
-lower sets is dense below the condition. -/
+/-- A join holds at p iff the union of
+the lower sets is dense below p. -/
 theorem mem_iSup_iff {J : Type v} (b : J → RegularOpen P) (p : P) :
     p ∈ (⨆ j, b j).val ↔ ∀ q ≤ p, ∃ r ≤ q, ∃ j, r ∈ (b j).val := by
   have he : (⨆ j, b j) = Heyting.Regular.toRegular (⨆ j, (b j).val) := by

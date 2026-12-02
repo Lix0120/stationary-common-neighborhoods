@@ -101,7 +101,7 @@ theorem map_pair {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M) :
   exact (realize_isPair E.target.transitive (E.j ∘ ρ) 0 1 2).1
     ((E.j.map_formula _ ρ).2 ((realize_isPair E.source.transitive ρ 0 1 2).2 rfl))
 
-/-- An enumeration of order type below κ witnesses that j fixes the set. -/
+/-- If p ∈ M, |p| < κ, and j fixes every member of p, then j(p) = p by an enumeration of p. -/
 theorem fixed_of_small {p : ZFSet.{u}} (hp : p ∈ M) (hs : size p < κ)
     (hf : ∀ x ∈ p, Elementary.map E.j x = x) : Elementary.map E.j p = p := by
   obtain ⟨o,ho,e,hg⟩ := E.source.wellOrder ⟨_,hp⟩

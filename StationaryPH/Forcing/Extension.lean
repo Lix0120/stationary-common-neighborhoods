@@ -7,7 +7,7 @@ open Set Extraction.InternalSets
 universe u
 variable {K P : Type u}
 
-/-- The ordinary set of ordered pairs that codes a recursive forcing name. -/
+/-- The set of ordered pairs coding a recursive forcing name. -/
 noncomputable def Name.code (w : P → ZFSet.{u}) : Name P → ZFSet.{u}
   | .mk _ child cond => ZFSet.range (fun i => ZFSet.pair ((child i).code w) (w (cond i)))
 
@@ -44,8 +44,8 @@ theorem val_niceRestriction [Preorder P] [OrderTop P] (τ : Name P) (v : K → Z
   exact ⟨fun ⟨x,h,he⟩ => ⟨he ▸ (hat x).2 h,x,he⟩,
     fun ⟨h,x,he⟩ => ⟨x,(hat x).1 (he.symm ▸ h),he⟩⟩
 
-/-- Every subset of the domain in the extension can be represented by its canonical
-name (3.1), if the latter is in the internal H(κ⁺) and atomic truth holds. -/
+/-- The canonical name (3.1) gives each subset of the domain in the extension,
+assuming the name is in the internal H(κ⁺) and atomic truth holds. -/
 theorem small_name_in_extension [Preorder P] [OrderTop P] {W : Set ZFSet.{u}} {w : P → ZFSet.{u}}
     {v : K → ZFSet.{u}} {G : Set P} (ht : ⊤ ∈ G)
     (hsmall : ∀ τ : Name P, τ.code w ∈ W →
@@ -63,8 +63,8 @@ theorem small_name_in_extension [Preorder P] [OrderTop P] {W : Set ZFSet.{u}} {w
   obtain ⟨a,_,ha⟩ := mem_subsetCode.1 h
   exact ZFSet.mem_range.2 ⟨a,ha⟩
 
-/-- The transfer in Lemma 5.2 from the internal availability of the names (3.1)
-of hereditary size at most κ and the atomic forcing theorem in the two models. -/
+/-- Lemma 5.2 from the canonical names (3.1) of hereditary
+size ≤ κ and the atomic forcing theorem in both models. -/
 theorem same_subsets_extension [Preorder P] [OrderTop P]
     {M N : Set ZFSet.{u}} {v : K → ZFSet.{u}} (hM : SeparationReplacement M)
     (hN : SeparationReplacement N) (hcM : CollapseClosed M v) (hcN : CollapseClosed N v)

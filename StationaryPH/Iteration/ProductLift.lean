@@ -36,7 +36,7 @@ theorem project_tailFilter (G : Set E.cut.P.Condition) (C : Set E.tailCut.P.Cond
       simp only [OrderIso.apply_symm_apply]; exact ⟨hp,hq,hs⟩
     · simp [projectCoordinate]
 
-/-- The first lift preserves the action of j on M, including every ordinal at most κ. -/
+/-- The first lift agrees with j on M and in particular on every ordinal ≤ κ in M. -/
 theorem lift_ground {G : Set E.cut.P.Condition} {H : Set E.cut.Q.Condition}
     (gM : GenericOver M E.cut.P.code G) (gN : GenericOver N E.cut.P.code G)
     (h : GenericOver (extension N E.cut.P.code G) E.cut.Q.code H) (x : M) :

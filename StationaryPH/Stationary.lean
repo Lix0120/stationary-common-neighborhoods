@@ -195,7 +195,7 @@ def nonstationaryIdeal (hκ : κ.IsRegular) (hu : ℵ₀ < κ) : Ideal κ.ord.to
     obtain ⟨y, hy, _⟩ := hC.unbounded (Classical.arbitrary κ.ord.toType)
     exact ⟨y, mem_univ _, hy⟩
 
-/-- Condition (1.1), including the empty set of vertices. -/
+/-- Condition (1.1) for all sets of vertices of size < κ, also for the empty set. -/
 def StationaryPattern {L : Type v} (c : PairColoring κ.ord.toType L) (i : L)
     (B : Set κ.ord.toType) : Prop :=
   ∀ F : Set κ.ord.toType, F ⊆ B → #F < κ →

@@ -85,7 +85,7 @@ theorem DenseGraph.toIso {G : ZFSet.{u}} (g : DenseGraph w v G) :
       have eq : (f k).1 = b := le_antisymm ((g.order _ _ _ _ (edge k) hz).1 le_rfl) ((g.order _ _ _ _ hz (edge k)).1 le_rfl)
       exact pair_mem_graph.2 ⟨k,rfl,congrArg v eq⟩
 
-/-- Choose the dense isomorphism inside an elementary submodel that contains the two posets. -/
+/-- The dense isomorphism in an elementary submodel containing both posets. -/
 theorem reflect (m : Transitive M) (n : Transitive N) (j : M ↪ₑ[setLanguage] N) (hi : ∀ x, (j x).1 = x.1)
     (p : PosetIn M w) (q : PosetIn M v) (hw : Function.Injective w) (hv : Function.Injective v)
     {E : Set P} {F : Set Q} (e : E ≃o F) (he : code w v e ∈ N)

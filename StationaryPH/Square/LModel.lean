@@ -14,7 +14,7 @@ theorem stage_for {I : Type*} [Small.{u} I] (v : I → universeL.{u}) :
     ∃ α, ∀ i, (v i).1 ∈ level α :=
   ⟨⨆ i, (v i).2.choose,fun i => level_mono (Ordinal.le_iSup _ i) (v i).2.choose_spec⟩
 
-/-- In Def(A), a formula with any set of free variables requires only its finitely
+/-- A formula in Def(A) depends on the finitely
 many parameters occurring in the formula. -/
 theorem definable_subset {A x : ZFSet.{u}} {α : Type} (hx : x ⊆ A)
     (φ : Fml (Unit ⊕ α)) (p : α → A.toSet)
@@ -114,7 +114,7 @@ private theorem omega_mem : (ZFSet.omega : ZFSet.{u}) ∈ universeL := by
     exact carrier_isOrdinal
   exact ordinal_rank_eq o ▸ ordinal_mem_universeL _
 
-/-- The constructible universe satisfies ZF without Power Set, with Collection. -/
+/-- L satisfies ZF⁻ with Collection. -/
 theorem zfMinus : ZFMinus universeL.{u} :=
   { separation, collection with
     transitive := universeL_transitive

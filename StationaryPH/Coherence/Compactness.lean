@@ -13,7 +13,7 @@ open Set Filter
 universe u v
 variable {K : Type u} [LinearOrder K] {A : Type v} [AddCommGroup A] {n : ℕ}
 
-/-- Append a strictly larger vertex. -/
+/-- Extension of a tuple by a strictly larger vertex. -/
 def snoc {J : Type*} [LinearOrder J] (s : Fin n ↪o J) (b : J) (h : ∀ j, s j < b) :
     Fin (n+1) ↪o J :=
   OrderEmbedding.ofStrictMono (Fin.snoc (α := fun _ => J) s b) (by
@@ -58,7 +58,7 @@ theorem face_snoc_last {J : Type*} [LinearOrder J] (s : Fin n ↪o J) (b h) :
   change snoc s b h ((Fin.last n).succAbove j) = s j
   rw [Fin.succAbove_last_apply, snoc_castSucc]
 
-/-- The value used at a finite stage of the compactness argument. -/
+/-- The value at a finite stage of the compactness argument. -/
 noncomputable def localPrimitive (Φ : Family K A (n+1)) (η : K) : Family K A n := by
   classical
   exact fun ξ t => if h : ξ < η ∧ ∀ j, (t j).val < η then

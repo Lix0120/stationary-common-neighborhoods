@@ -9,7 +9,7 @@ variable {V : Set ZFSet.{u}} {κ μ : Cardinal.{u}} {P Q : Type u}
 variable [Preorder P] [OrderTop P] [Preorder Q] [OrderTop Q]
 variable {w : P → ZFSet.{u}} {v : Q → ZFSet.{u}} {G : Set P} {H : Set Q}
 
-/-- The two extensions of the weak model have a κ-enumeration in the corresponding extensions of V. -/
+/-- The κ-enumeration of the weak model after each of the two extensions, in the extension of V at the same stage. -/
 theorem WeakCompactModel.enumeration_two_extensions (B : WeakCompactModel V κ) (V₀ : ZFCMinus V)
     (p : PosetIn V w) (hw : Function.Injective w) (g : GenericOver V w G)
     (q : PosetIn (extension V w G) v) (hv : Function.Injective v) (h : GenericOver (extension V w G) v H)

@@ -9,7 +9,7 @@ variable {α : Type u} {I : Ideal α} {C : Type v} {c : PairColoring α C} {i : 
 theorem good_empty (hB : FrequentSeq I c i B) : Good I c i B ∅ :=
   ⟨0, fun m _ => by simpa using hB.pos m⟩
 
-/-- For a fixed finite set, only the tests `D(F,m)` are needed. -/
+/-- For fixed F, frequency on the sets D(F,m) suffices. -/
 theorem exceptional_null_of_frequency (hc : I.CountablyComplete) (F : Finset α)
     (hf : ∀ n m, n < m → I.Pos (gamma c i (B m) F) →
       I.Null {z | z ∈ B n ∧ I.Null (neighbors c i z ∩ gamma c i (B m) F)}) :

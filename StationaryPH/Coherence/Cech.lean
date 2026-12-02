@@ -59,8 +59,8 @@ private theorem erase_prepend_succ (b : K) (s : Raw K (n+1)) (j : Fin (n+1)) :
   | zero => simp [erase,prepend,Fin.succ_succAbove_zero]
   | succ k => simp [erase,prepend,Fin.succ_succAbove_succ]
 
-/-- The augmented complex of unrestricted functions is exact. At coordinate ξ take
-the cone from the least vertex above ξ. -/
+/-- The augmented complex of unrestricted functions is exact.
+At ξ, choose the cone from the least vertex above ξ. -/
 theorem exists_primitive [NoMaxOrder K] [WellFoundedLT K] (Φ : Family K A (n+1)) (h : d Φ = 0) :
     ∃ Ψ : Family K A n, d Ψ = Φ := by
   classical

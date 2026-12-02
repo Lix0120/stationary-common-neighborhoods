@@ -36,7 +36,7 @@ theorem tukey_countable_product {P : ℕ → Type v} [∀ j, Preorder (P j)]
   obtain ⟨b,hb⟩ := countable_bound hμ hv (fun j => (f j).2)
   exact ⟨(a,b),fun j => ⟨ha j,hb j⟩⟩
 
-/-- The cardinality of the colors used in the proof of Corollary 8.4. -/
+/-- The size of the color set in the proof of Corollary 8.4. -/
 theorem card_pair_colorings {K : Type u} (hK : ℵ₀ ≤ #K) :
     #((Fin 2 → K) → ℕ) = 2 ^ #K := by
   have h₂ : #(Fin 2 → K) = #K := by

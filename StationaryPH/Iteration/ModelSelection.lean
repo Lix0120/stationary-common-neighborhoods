@@ -63,7 +63,7 @@ theorem WeaklyCompactIn.select_two_extensions (R : WeaklyCompactIn V κ) (V₀ :
   obtain ⟨j,hj⟩ := elementary_hereditary_extension hk V₀ B.model hw p pM R.mem hp B.inclusion B.inclusion_val g
   exact ⟨B,pM,qM,bz,by',⟨τ,bt,val⟩,elementary_hereditary_extension hk V₁ B₁ hv q qM k₁ hq j hj h⟩
 
-/-- No sequence of length less than μ into a ground set is new after the two forcing steps. -/
+/-- After both forcing steps, every sequence of length < μ into a ground set is in the ground model. -/
 theorem noNewSequences_two_extensions (V₀ : ZFCMinus V)
     (p : PosetIn V w) (hw : Function.Injective w) (g : GenericOver V w G) (cl : InternallyClosed V w μ)
     (q : PosetIn (extension V w G) v) (hv : Function.Injective v) (h : GenericOver (extension V w G) v H)

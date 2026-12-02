@@ -138,8 +138,8 @@ theorem partialCollapse_step (M : ZFMinus W) (d r : W) (a : ZFSet.{u}) (ha : a �
       obtain ⟨z,hz,he⟩ := h₂ t ht hba
       exact ⟨z,hz,ZFSet.mem_insert_iff.2 (Or.inr he)⟩
 
-/-- A well-founded relation in the model has its recursively defined collapse graph in the model.
-Extensionality of the relation is unnecessary for the recursion. -/
+/-- In the model, well-founded recursion on the
+relation gives the graph of its collapse. -/
 theorem ZFMinus.collapse_graph_mem (M : ZFMinus W) {I : Type u} (v : I → ZFSet.{u})
     (hd : ZFSet.range v ∈ W) {r : I → I → Prop} (wf : WellFounded r) (R : W)
     (hr : ∀ a b, ZFSet.pair (v a) (v b) ∈ R.1 ↔ r a b) :

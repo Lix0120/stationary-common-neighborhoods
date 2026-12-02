@@ -13,7 +13,7 @@ universe u v
 
 variable {P : Type u} [Preorder P] {C : Type v}
 
-/-- The subtuples of a fixed tuple form a finite type, including for repeated coordinates. -/
+/-- Every tuple has finitely many subtuples, even with repeated coordinates. -/
 private abbrev Subtuple (r : ℕ) (t : List P) := {s : Tuple P r // s.val.Sublist t}
 
 private instance (r : ℕ) (t : List P) : Finite (Subtuple r t) := by

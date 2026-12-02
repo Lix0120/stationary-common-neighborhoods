@@ -56,7 +56,7 @@ theorem goodClass_of_dense {f : P → κ.ord.toType → Λ.ord.toType → Prop}
     obtain ⟨r,hr,h⟩ := hd q hq
     exact ⟨r,hr,h.2⟩)⟩
 
-/-- A common refinement for Λ dense sets, with a witness in each set. -/
+/-- A common refinement in Λ dense sets with a witness in each set. -/
 theorem simultaneous_refinement [Nonempty P]
     (hc : ClosedBelow (Order.succ Λ) (univ : Set P))
     (d : Λ.ord.toType → P → Prop) (hd : ∀ i p, ∃ q ≤ p, d i q) :

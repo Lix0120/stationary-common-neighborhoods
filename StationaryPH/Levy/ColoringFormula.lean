@@ -45,7 +45,7 @@ private theorem endpoints {K : Type u} {e : Sym2 K} (hne : ¬e.IsDiag) :
   have eq : Sym2.mk e.out = e := e.out_eq
   exact ⟨fun h => hne (eq ▸ Sym2.mk_isDiag_iff.mpr h),eq⟩
 
-/-- The material graphs on an ordinal are precisely the graphs of Lean pair colorings. -/
+/-- The graphs on the two-element subsets of an ordinal with ordinal values are the graphs of pair colorings. -/
 theorem pairColorGraph_iff {κ Λ : Cardinal.{u}} (r : ZFSet.{u}) :
     PairColorGraph r (ordinalSet κ) (ordinalSet Λ) ↔
       ∃ c : PairColoring κ.ord.toType Λ.ord.toType, r = Coding.coloringGraphWith (vertex κ) (vertex Λ) c := by

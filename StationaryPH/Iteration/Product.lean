@@ -30,7 +30,7 @@ instance : Preorder (Iteration hκ hu A J) where
     exact (hp.names s' (hs'.trans hs) j t v (ThreadName.reads_mono hs' ht) hv).trans
       (hq.names s' ((hs'.trans hs).trans hp.first) j v u hv (ThreadName.reads_mono hs' hu'))
 
-/-- Simultaneously decide every named bounded condition in the full-support power. -/
+/-- A single condition deciding all the bounded conditions named in the full-support power. -/
 theorem decide_tuple (p : Iteration hκ hu A J) (hJ : #J < κ) :
     ∃ q ≤ p.first, ∃ t : J → BoundedOne (K κ) A, ∀ j, (p.name j).Reads q (t j) := by
   classical
@@ -80,7 +80,7 @@ def toIteration : GroundTuple (K κ) A J ↪o Iteration hκ hu A J := by
     obtain rfl := (ThreadName.reads_check _ _ _).mp hr
     exact ⟨(he.2 j).condition.height,(he.2 j).rows⟩
 
-/-- Equal-height tuples are dense even when all coordinates of a condition are names. -/
+/-- The equal-height tuples are dense in the iteration with named coordinates. -/
 theorem dense (hJ : #J < κ) (x : Iteration hκ hu A J) :
     ∃ d : GroundTuple (K κ) A J, toIteration hκ hu d ≤ x := by
   obtain ⟨q,hq,t,ht⟩ := x.decide_tuple hJ

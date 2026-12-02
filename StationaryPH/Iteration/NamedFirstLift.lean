@@ -45,7 +45,7 @@ def namedQuotient [OrderBot (K κ)] [NoMaxOrder (K κ)] (v : ZFCMinus V) (nV : N
   let H := byE.pullIso VG E.cut.Q.code_injective E.tailCut.iso (sub (nV (E.tailCut.iso_graph_mem qr)))
   exact H.restrict (fun _ ⟨τ,hτ,eq⟩ => ⟨τ,nV hτ,eq⟩)
 
-/-- The first lift in Lemma 7.4, as a forcing assertion in U at the largest condition of S₀. -/
+/-- The first lift in Lemma 7.4, forced in U at the top condition of S₀. -/
 theorem named_first_lift [OrderBot (K κ)] [NoMaxOrder (K κ)] [Small.{u} N]
     (v : ZFCMinus V) (nV : N ⊆ V) {G : Set E.cut.P.Condition} (gV : GenericOver V E.cut.P.code G)
     (gM : GenericOver M E.cut.P.code G) (c : A ↪ ZFSet.{u})

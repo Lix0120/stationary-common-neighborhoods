@@ -11,7 +11,7 @@ variable (E : Levy.Embedding ν κ M N) [OrderBot κ.ord.toType] [NoMaxOrder κ.
 variable (c : A ↪ ZFSet.{u}) {r : Set (Approx κ.ord.toType A)} (high : ∀ a, ∃ t ∈ r, a ≤ t.height)
 variable (dir : DirectedOn (· ≥ ·) r) (up : IsUpperSet r)
 
-/-- The auxiliary forcing forces the master of height κ to be in j(R). -/
+/-- The auxiliary forcing forces the master condition of height κ to be in j(R). -/
 theorem master_forced_mem (j : ForcedEmbedding W κ (AuxiliaryOrder E high) ⊤) (hc : ∀ a, c a ∈ Levy.ordinalSet κ)
     (d : ZFSet.range c ∈ W) (sub : groupSub c ∈ W) (R : ZFSet.range (Approx.code (entryCoding (K := κ.ord.toType) c)) ∈ W)
     (hm : (masterName E c high dir up).ForcesMem j.target ⊤) :

@@ -24,7 +24,7 @@ theorem hereditary_in_hereditary (model : ZFCMinus V) (hu : ℵ₀ ≤ κ)
   obtain ⟨i,rfl⟩ := ZFSet.mem_range.1 hz
   exact ZFSet.pair_mem_prod.2 ⟨ZFSet.mem_range.2 ⟨i.1,rfl⟩,ZFSet.mem_range.2 ⟨i,rfl⟩⟩
 
-/-- If M ≺ H(κ⁺) and κ ∈ M, M computes that each of its sets has hereditary size ≤κ. -/
+/-- If M ≺ H(κ⁺) and κ ∈ M, every set in M has hereditary size ≤ κ in M. -/
 theorem hereditary_of_elementary (v : ZFCMinus V) (m : ZFCMinus M) (hu : ℵ₀ ≤ κ) (hk : ordinalSet κ ∈ V)
     (hd : ordinalSet κ ∈ M) (j : M ↪ₑ[setLanguage] Hκ) (incl : ∀ a, (j a).1 = a.1)
     (a : M) : Hereditary M (vertex κ) a.1 := by

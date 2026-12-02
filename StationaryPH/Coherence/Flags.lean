@@ -10,7 +10,7 @@ open FreeAbelianGroup Partition
 universe u
 variable {K : Type u} {n N : ℕ}
 
-/-- Index a full flag by the coordinate deleted at each face. -/
+/-- The index of a full flag is the sequence of deleted coordinates. -/
 def FlagIndex : ℕ → Type
   | 0 => Unit
   | m+1 => Fin (m+1) × FlagIndex m
@@ -83,7 +83,7 @@ def flag (s : Raw K n) (p : FlagIndex n) : Flag K n where
   length_eq := flagLists_length s p
   sub := flagLists_mono s p
 
-/-- Extend F to tuples of all positive lengths for the induction defining S and T. -/
+/-- The extension of F to tuples of all positive lengths in the induction for S and T. -/
 def extendTuple (F : Tuple K N → K) {m : ℕ} (s : Raw K (m+1)) : K :=
   if h : m+1 ≤ N then F ⟨List.ofFn s, by simp, by simpa using h⟩ else s 0
 

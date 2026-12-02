@@ -78,7 +78,7 @@ theorem value_compl (a : A.algebra) : A.seedValue aᶜ = (A.seedValue a)ᶜ := b
   exact (holds_iff_at h' hsp).trans ((holds_inf _ _ _ s).trans
     ((and_iff_right (Name.forcesMem_mono hst ht')).trans (mem_lower_compl (A.groundValue a) s).symm))
 
-/-- The Boolean homomorphism A ↦ ‖κ ∈ j(τ)_G‖, without a second generic. -/
+/-- The Boolean homomorphism A ↦ ‖κ ∈ j(τ)_G‖. -/
 def seedHom : BoundedLatticeHom A.algebra (RegularOpen Q) where
   toFun := A.seedValue
   map_top' := A.value_top

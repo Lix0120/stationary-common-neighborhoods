@@ -16,8 +16,8 @@ theorem ordinalSet_mem (κ : Cardinal.{u}) : Levy.ordinalSet κ ∈ universeL :=
 theorem isCardinalIn (κ : Cardinal.{u}) : Levy.IsCardinalIn universeL (Levy.ordinalSet κ) :=
   Levy.ordinalSet_isCardinalIn _ _ (ordinalSet_mem κ)
 
-/-- An ambient regular cardinal is regular in L. Cofinality here quantifies
-over material graphs in L. -/
+/-- Every ambient regular cardinal is regular in L. The cofinal
+maps in the definition of regularity in L have graphs in L. -/
 theorem regularIn {κ : Cardinal.{u}} (hκ : κ.IsRegular) :
     regularOrdinalF.Realize (fun _ => (⟨Levy.ordinalSet κ,ordinalSet_mem κ⟩ : universeL)) := by
   classical

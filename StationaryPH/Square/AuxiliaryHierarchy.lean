@@ -49,7 +49,7 @@ theorem mem_aux_add_omega (ξ : Ordinal.{u}) (x : ZFSet.{u}) :
   · rintro ⟨n,h⟩
     exact ⟨ξ+n,add_lt_add_left (Ordinal.nat_lt_omega0 n) ξ,(aux_add_nat ξ n).symm ▸ h⟩
 
-/-- Jα = S_(ω·α). -/
+/-- Jα = S_(ωα). -/
 theorem aux_omega_mul (α : Ordinal.{u}) : aux (ω * α) = level α := by
   induction α using Ordinal.limitRecOn with
   | H₁ => rw [mul_zero,aux_zero,level_zero]

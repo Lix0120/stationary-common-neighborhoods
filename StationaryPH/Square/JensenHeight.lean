@@ -109,7 +109,7 @@ private theorem succ_ordinal (α : Ordinal.{u}) : ordinal (Order.succ α) = inse
     · exact ⟨α,Order.lt_succ _,rfl⟩
     · exact ⟨β,hβ.trans (Order.lt_succ _),rfl⟩
 
-/-- The ordinals in J_α are precisely the ordinals below ω · α. -/
+/-- J_α ∩ Ord = ωα. -/
 theorem ordinal_mem_level (α β : Ordinal.{u}) : ordinal β ∈ level α ↔ β < ω * α := by
   refine ⟨fun h => by simpa only [rank_ordinal] using (ZFSet.rank_lt_of_mem h).trans_le (rank_level_le α),?_⟩
   induction α using WellFoundedLT.induction generalizing β with

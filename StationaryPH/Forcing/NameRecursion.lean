@@ -146,7 +146,7 @@ private theorem partial_sUnion {g : ZFSet.{u}} (h : ∀ c ∈ g, Partial F c) : 
 
 end DefinableOperation
 
-/-- Recursion along the immediate subnames, with the indicated operation on each tag. -/
+/-- Recursion on immediate subnames with a fixed operation on tags. -/
 def nameRecursion (w : P → ZFSet.{u}) (F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) : Name P → ZFSet.{u}
   | .mk _ c r => ZFSet.range (fun i => F (ZFSet.pair ((c i).code w) (w (r i))) (nameRecursion w F (c i)))
 

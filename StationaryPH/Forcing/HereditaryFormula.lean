@@ -23,7 +23,7 @@ theorem hereditarySets_transitive : Transitive (hereditarySets M K) := by
   rintro x y ⟨S,hS,f,hinj,hgraph,⟨i,rfl⟩,htrans⟩ hx
   exact ⟨S,hS,f,hinj,hgraph,htrans i x hx,htrans⟩
 
-/-- The values indexed by d form a transitive set containing x. -/
+/-- The range indexed by d is transitive and contains x. -/
 def EnumeratesHull (d g x : ZFSet.{u}) : Prop :=
   (∃ i ∈ d, valueAt g i = x) ∧ ∀ i ∈ d, ∀ z ∈ valueAt g i, ∃ j ∈ d, valueAt g j = z
 
@@ -75,7 +75,7 @@ theorem realize_isHereditary (modM : ZFCMinus M) (ρ : α → M) (d x : α) (hd 
   rw [isHereditary,realize_exSets,hereditary_iff_enumeratesHull modM (hd ▸ (ρ d).2)]
   exact exists_congr fun g => (realize_enumeratesHullF modM _ _ _ _).trans (by simp [extend,hd])
 
-/-- Relativize the quantifiers of a membership formula to the hereditary sets. -/
+/-- Relativization of a membership formula to the hereditary sets. -/
 def hereditaryFormula : ∀ {n}, setLanguage.BoundedFormula δ n → ∀ {α : Type},
     (δ → α) → (Fin n → α) → α → Fml α
   | _, .falsum, _, _, _, _ => ⊥

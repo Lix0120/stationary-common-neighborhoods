@@ -9,7 +9,7 @@ variable {K : Type u}
 
 noncomputable section
 
-/-- The von Neumann ordinal corresponding to a point of a well-order. -/
+/-- The von Neumann ordinal at a point of a well-order. -/
 def ordinalValue [LinearOrder K] [WellFoundedLT K] (a : K) : ZFSet.{u} :=
   wellFounded_lt.fix (fun b f => ZFSet.range (fun x : Iio b => f x.1 x.2)) a
 
@@ -91,7 +91,7 @@ def graph {ι : Type*} [Small.{u} ι] (v : ι → ZFSet.{u}) (f : ι → ZFSet.{
     ZFSet.pair x y ∈ graph v f ↔ ∃ i, v i = x ∧ f i = y := by
   simp [graph, ZFSet.mem_range, ZFSet.pair_inj]
 
-/-- The range of an actual set of Kuratowski pairs. -/
+/-- The range of a set of Kuratowski pairs. -/
 def graphRange (R : ZFSet.{u}) : ZFSet.{u} :=
   (⋃₀ (⋃₀ R)).sep (fun y => ∃ x, ZFSet.pair x y ∈ R)
 
@@ -122,7 +122,7 @@ theorem subsetCode_iUnion {ι : Type*} [Small.{u} ι] (v : K → ZFSet.{u}) (f :
     obtain ⟨a,ha,rfl⟩ := mem_subsetCode.1 hx
     exact ⟨_,⟨_,ha⟩,rfl⟩
 
-/-- Set operations used to form the algebra and unions of internal sequences. -/
+/-- Set operations for the algebra and for unions of internal sequences. -/
 structure SetOperations (W : Set ZFSet.{u}) : Prop where
   transitive : ∀ {x y}, y ∈ W → x ∈ y → x ∈ W
   diff_mem : ∀ {x y}, x ∈ W → y ∈ W → x \ y ∈ W

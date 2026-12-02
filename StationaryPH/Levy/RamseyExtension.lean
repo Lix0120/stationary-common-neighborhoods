@@ -74,7 +74,7 @@ theorem ordinalSequences_of_extension (v : ZFCMinus V) (pw : HasPowerSet V)
     (internallyClosed v hν _ _) hn δ hd (vertex κ ∘ f) (ordinalSet κ) hk
     (fun i => ZFSet.mem_range.2 ⟨f i,rfl⟩) (h δ hd f)
 
-/-- Theorem 1.2 in a generic extension taken as the ambient universe.
+/-- Theorem 1.2 when the generic extension is the ambient universe.
 The strong limit and model selection hypotheses are in V. -/
 theorem theorem_1_2_in_generic_extension (v : ZFCMinus V) (pw : HasPowerSet V)
     (R : RamseyIn V κ) (hν : ν.IsRegular) (hu : ℵ₀ < ν) (hlt : ν < κ) :

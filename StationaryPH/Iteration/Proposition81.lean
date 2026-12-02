@@ -16,10 +16,10 @@ theorem preservesRegular_of_distributive {S : Type u} [Preorder S] [OrderTop S] 
     (h : Descent.Distributive κ S) : PreservesRegular κ S := fun s =>
   forces_regularOrdinal_of_distributive (T := (Set.univ : Set (Name S))) hr h (fun y => ⟨check (ordinalValue y),trivial⟩) (fun _ => rfl) _ rfl s
 
-/-- The extension conclusion of Proposition 8.1. Equation (8.1) is
-`Threading.ordinal_iteration_equivalence`. In the approximation extension, every nonzero ordinal power of length
-below κ is <κ-distributive and preserves regularity. A generic thread trivializes the same
-two-coherent family that was nontrivial before threading. -/
+/-- Proposition 8.1. The dense-suborder isomorphism is `Threading.ordinal_iteration_equivalence`.
+In the approximation extension, for 0 < η < κ the full-support power T^η is
+<κ-distributive and preserves the regularity of κ. The generic family is
+nontrivial in the approximation extension. A generic thread trivializes the family. -/
 theorem proposition_8_1 [Nontrivial A] (hr : κ.IsRegular) (h₂ : ℵ_ 2 ≤ κ) (W : ZFCMinus M) (pw : HasPowerSet M)
     (hk : ordinalSet κ ∈ M) (C : GroupIn M A) :
     letI := Cardinal.toTypeOrderBot (aleph0_pos.trans_le hr.1).ne'

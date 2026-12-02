@@ -82,7 +82,7 @@ theorem exists_lifted_color_name (hinf : ℵ₀ ≤ Λ) (hΛ : Λ < κ) (hW : Cl
   obtain ⟨f,_,ht,hu,hs⟩ := exists_lifted_color_function hinf hΛ hW emb inc hforce c hc
   exact ⟨f,ht,hu,hs⟩
 
-/-- For a short named enumeration in f, densely a ground restriction in W has the same range. -/
+/-- Every short named enumeration in f has, on a dense set, the same range as a ground restriction in W. -/
 theorem decide_lifted_restriction (hQ : ClosedBelow (Order.succ Λ) (univ : Set Q)) (W₀ : ZFCMinus W)
     (hk : kappaSet κ ∈ W) (hΛ : Λ < κ) (hW : ClosedSequences W (Order.succ Λ))
     (c : PairColoring κ.ord.toType Λ.ord.toType) (f : Name Q)

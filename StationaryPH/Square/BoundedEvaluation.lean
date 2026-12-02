@@ -7,8 +7,8 @@ universe u
 noncomputable section
 namespace SigmaDef
 
-/-- Totalize a Σ₁ graph over a set s. If s contains a value and a witness,
-use the given graph. Otherwise use the empty set. -/
+/-- The total extension of a Σ₁ graph over s, with
+value ∅ if s contains no value with a witness. -/
 def limited {ι : Type} (φ : PredicateDelta (Option (Option ι))) (s : ι) : PredicateDelta (Option ι) :=
   let ok := PredicateDelta.ex (some s) φ
   let old : Option ι → Option (Option ι) := Option.map some

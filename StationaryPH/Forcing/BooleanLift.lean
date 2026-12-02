@@ -31,7 +31,7 @@ end Name
 
 variable [PartialOrder P] [OrderTop P] [PartialOrder Q] [OrderTop Q] [PartialOrder R] [OrderTop R]
 
-/-- The ground embedding used for the Boolean-valued lift over the first-coordinate generic. -/
+/-- The ground embedding for the Boolean-valued lift over the first-coordinate generic. -/
 structure BooleanLift (κ : Cardinal.{u}) (M N : Set ZFSet.{u}) (P Q R : Type u)
     [PartialOrder P] [OrderTop P] [PartialOrder Q] [OrderTop Q] [PartialOrder R] [OrderTop R]
     extends PartialProduct N P Q R where
@@ -129,7 +129,7 @@ theorem section_check (x : ZFSet.{u}) (q : Q) : (A.sectionOf (check x)).ForcesEq
       have htop : (A.π (⊤ : R)).1 ∈ A.G := by simpa only [map_top] using A.generic.top_mem A.pP
       exact ⟨t,le_rfl,⟨i,htop⟩,by simpa only [map_top] using (le_top : t ≤ ⊤),ih _ ((equivShrink x.toSet).symm i).2 t⟩
 
-/-- The paper's Boolean value of κ ∈ j(τ)_G. -/
+/-- The Boolean value of κ ∈ j(τ)_G in Lemma 5.3. -/
 def seedValue (a : A.algebra) : RegularOpen Q :=
   memValue (check (kappaSet κ)) (A.sectionOf (A.name ⟨_,a.2⟩).1)
 

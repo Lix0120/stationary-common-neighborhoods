@@ -9,8 +9,8 @@ variable {K A J : Type u} [LinearOrder K] [WellFoundedLT K] [AddCommGroup A] [Li
 variable {M : Set ZFSet.{u}}
 
 omit [WellFoundedLT K] in
-/-- Extend the chain to a strict upper bound η, with zero top row and
-φ(a,η) = -ψ(a). -/
+/-- Extension to a height η strictly above the
+chain, with zero top row and φ(a,η) = -ψ(a). -/
 private theorem zeroTop (f : J → Paired K A) (anti : Antitone f) (η : K)
     (high : ∀ j, (f j).condition.height < η) :
     ∃ q : Paired K A, q.condition.height = η ∧ (∀ i, q ≤ f i) ∧

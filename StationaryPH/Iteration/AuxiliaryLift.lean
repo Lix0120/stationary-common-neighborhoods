@@ -13,8 +13,8 @@ private theorem sub_extension {P : Type u} {s : P → ZFSet.{u}} {G : Set P} (h 
   fun _ ⟨t,ht,eq⟩ => ⟨t,h ht,eq⟩
 
 set_option maxHeartbeats 1600000 in
-/-- The two lifts in Lemma 7.4 for generics on T(Φ), C and Q′. The isomorphism
-e in (7.1), the transformed C-generic and the master condition are obtained in the proof. -/
+/-- Lemma 7.4. The isomorphism e in (7.1), the image C-generic, the
+master condition, and the two lifts for generics on T(Φ), C, and Q′. -/
 theorem auxiliary_lift [OrderBot (K κ)] [NoMaxOrder (K κ)] (v : ZFCMinus V) (hk : Levy.ordinalSet κ ∈ V)
     (hm : ν.IsRegular) (hr : κ.IsRegular) (pow : κ ^< κ ≤ κ)
     (inc : M ↪ₑ[setLanguage] hereditarySets V (K κ)) (hi : ∀ x, (inc x).1 = x.1)

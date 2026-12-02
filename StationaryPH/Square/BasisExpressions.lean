@@ -54,7 +54,7 @@ theorem eval_tables {σ : Type v} {n : ℕ} (f : Rud n) (v : σ → ZFSet.{u}) (
     · exact secondCoord_pair z.1 y.1
     · exact congrArg (p i.succ) (Basis.left_pair z y)
 
-/-- A rudimentary definition compiles to a single expression in the finite basis. -/
+/-- Every rudimentary definition has an expression in the finite basis. -/
 def ofRud {n : ℕ} (f : Rud n) (i : Fin n) : Expression (Fin n) :=
   let d := .node .singleton (.leaf i) (.leaf i) (.leaf i)
   .node .app (tables f d (fun j => .node .constGraph d (.leaf j) (.leaf i))) (.leaf i) (.leaf i)

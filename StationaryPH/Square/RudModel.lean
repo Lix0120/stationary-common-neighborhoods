@@ -6,7 +6,7 @@ open Set Forcing Forcing.SetFormula FirstOrder
 universe u
 noncomputable section
 
-/-- A bounded set-theoretic formula, with its usual first-order syntax. -/
+/-- A bounded formula in the first-order language of set theory. -/
 def Delta.formula {α β : Type} (r : α → β) : Delta α → Fml β
   | .mem i j => isMem (r i) (r j)
   | .neg φ => (φ.formula r).not

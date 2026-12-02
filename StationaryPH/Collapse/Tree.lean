@@ -77,8 +77,8 @@ theorem labeled_surjective [WellFoundedLT I] (a : I) : Function.Surjective (labe
       subst j
       simpa only [labeled,T.refl] using ht
 
-/-- A tree with κ nodes above every branch history is levelwise isomorphic to the
-tree of sequences with alphabet of cardinality κ. The equivalences preserve all restrictions. -/
+/-- If every branch below a level has κ immediate extensions at the level, the tree is
+levelwise isomorphic to the tree of sequences on κ. The isomorphisms preserve restriction. -/
 noncomputable def labeledEquiv [WellFoundedLT I] (a : I) : T.Node a ≃ (Iic a → K) :=
   Equiv.ofBijective (labeled label) ⟨labeled_injective label bij a,labeled_surjective label bij a⟩
 

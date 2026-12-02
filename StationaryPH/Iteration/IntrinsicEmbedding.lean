@@ -6,8 +6,8 @@ universe u
 noncomputable section
 variable {ν κ : Cardinal.{u}} {V : Set ZFSet.{u}} {A : Type u} [AddCommGroup A] [Countable A]
 
-/-- Lemma 7.4. In the two-step extension, every x in H(κ⁺) is in a countably closed
-weak κ-model elementary in H(κ⁺) with a countably closed forcing for the elementary embedding. -/
+/-- Lemma 7.4. In the two-step extension, each x ∈ H(κ⁺) is in a countably closed weak κ-model W
+≺ H(κ⁺). A countably closed forcing gives an elementary embedding of W with critical point κ. -/
 theorem intrinsic_collapse_embedding (v : ZFCMinus V) (pw : HasPowerSet V) (R : WeaklyCompactIn V κ)
     (hn : ν.IsRegular) (hu : ℵ₀ < ν) (hlt : ν < κ) (c : A ↪ ZFSet.{u}) (hc : ∀ b, c b ∈ ordinalSet κ)
     (coeff : ZFSet.range c ∈ V) (subV : groupSub c ∈ V) :

@@ -101,7 +101,7 @@ theorem descend_cover (hκ : κ.IsRegular) (hinf : ℵ₀ ≤ Λ) (hΛ : Λ < κ
   exact (step i).2 (hm i (hq i) hi)
 
 omit [Nonempty P] in
-/-- Lemma 2.4 below `p₀`, including the empty intersection. -/
+/-- Lemma 2.4 below `p₀`, for all small intersections and the empty intersection. -/
 theorem descend_cover_below (hκ : κ.IsRegular) (hinf : ℵ₀ ≤ Λ) (hΛ : Λ < κ)
     (hp : ∀ θ, ℵ₀ ≤ θ → θ < κ → θ ^< Λ < κ) (p₀ : P)
     (hc : ClosedBelow (Order.succ Λ) (univ : Set P))

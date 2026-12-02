@@ -115,7 +115,7 @@ theorem Term.subst {L : Type u} {v : K → ZFSet.{u}} {w : L → ZFSet.{u}} {f :
   | inv _ _ ih jh => exact .inv ih jh
   | fiber _ _ ih jh => exact .fiber ih jh
 
-/-- Separation for atomic formulas in these terms and Replacement for the terms. -/
+/-- Separation for atomic formulas in the set-theoretic terms and Replacement for the terms. -/
 structure SeparationReplacement (W : Set ZFSet.{u}) extends SetOperations W : Prop where
   prod_mem : ∀ {x y : ZFSet.{u}}, x ∈ W → y ∈ W → ZFSet.prod x y ∈ W
   image_mem : ∀ {L : Type u} {v f : L → ZFSet.{u}}, ZFSet.range v ∈ W →
@@ -252,7 +252,7 @@ def internalCodes [LinearOrder K] (hlt : ∀ a b : K, a < b ↔ v a ∈ v b) :
     simpa only [Function.comp_apply, finCode, val_mem_subsetCode hv, Finset.mem_coe] using
       hW.sep_mem hrange hr (D.finiteTerm hv hl)
 
-/-- A coded internal relation gives the actual function graph of its sequence of rows. -/
+/-- An internal relation gives the function graph of its sequence of rows. -/
 theorem rowGraph_mem [LinearOrder K] (hlt : ∀ a b : K, a < b ↔ v a ∈ v b)
     {r : K → K → Prop} (hr : (D.internalCodes hW hv hK hlt).relation r ∈
       internalAlgebra hW.toSetOperations hv hK) :
@@ -322,7 +322,7 @@ private theorem natCode_mem (n : ℕ) : natCode.{u} n ∈ W := by
     rw [he]
     exact hW.sUnion_mem (hW.pair_mem ih (hW.pair_mem ih ih))
 
-/-- The graph of a coloring with actual two-element subsets as arguments. -/
+/-- The graph of a coloring on two-element subsets. -/
 def coloringGraphWith {C : Type*} (v : K → ZFSet.{u}) (w : C → ZFSet.{u}) (c : PairColoring K C) : ZFSet.{u} :=
   graph (fun e => finCode v (pairEquivFinset K e).1) (w ∘ c)
 

@@ -6,7 +6,7 @@ universe u
 noncomputable section
 variable {κ : Cardinal.{u}} {W : Set ZFSet.{u}} {Q : Type u} [Preorder Q] [OrderTop Q]
 
-/-- The names that p forces to be in the named model. -/
+/-- Names forced by p to be in the named model. -/
 def modelNames (D : Name Q) (p : Q) : Set (Name Q) := {σ | σ.ForcesMem D p}
 
 /-- An elementary embedding of W into a transitive model, forced below p, with critical point κ.

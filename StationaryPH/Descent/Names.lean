@@ -61,7 +61,7 @@ private theorem goodName_forces (c : PairColoring κ.ord.toType Λ.ord.toType) (
 def ForcesCover (A : Set κ.ord.toType) (X : Λ.ord.toType → Name P) (p : P) : Prop :=
   ∀ q ≤ p, ∀ x ∈ A, ∃ r ≤ q, ∃ i, Name.ForcesMem (check (ordinalValue x)) (X i) r
 
-/-- Lemma 2.3 with arbitrary function name f and explicit names for the sets Xᵢ. -/
+/-- Lemma 2.3. The names Xᵢ for the cover of a stationary set, for a function name f. -/
 theorem exists_cover_names (hκ : κ.IsRegular) (hΛ : ℵ₀ ≤ Λ) (hsmall : Λ < κ)
     (hclosed : ClosedBelow (Order.succ Λ) (univ : Set P))
     (c : PairColoring κ.ord.toType Λ.ord.toType) (f : Name P) (ht : TotalOn f ⊤ κ Λ)

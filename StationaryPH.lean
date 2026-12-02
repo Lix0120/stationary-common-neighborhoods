@@ -150,37 +150,35 @@ In §6.1, `Partition.PH P n C` is `PH_n(P, |C|)`. A tuple is a list of length
 A coloring is a function `(Fin (n + 1) → P) → C`. For nonempty `P` and empty
 `C`, the type of colorings is empty. The universes of `P`, `Q`, and `C` are independent.
 
-In A3 the color set on `Q` is `(Fin (n + 1) → P) → C`.
-Its cardinality is `|C| ^ |P^{n+1}|`. The proof gives A3 for all color sets and
-all preorders satisfying the two partition hypotheses. Corollary 6.2 quantifies over
+In Lemma 8.3 the color set on `Q` is `(Fin (n + 1) → P) → C`.
+Its cardinality is `|C| ^ |P^{n+1}|`. Lemma 8.3 holds for every color set and
+every pair of preorders with the two partition hypotheses. Corollary 6.2 quantifies over
 every subset of `B` of cardinality less than `κ`, including the empty set.
 
-In §4, `κ.ord.toType` is the well-order of order type the initial ordinal of `κ`.
+In §4, `κ.ord.toType` has order type the initial ordinal of `κ`.
 `Extraction.pairEquivFinset` identifies unordered pairs of distinct vertices with the
 two-element subsets. In `Ideal.ClosedDense`, each descending ω-sequence in the dense
 family has a lower bound in the family under inclusion. In `Ideal.Normal`, the ideal is
 closed under diagonal unions.
 
-Lemma 4.2 uses countable completeness and null singletons. Lemma 4.3 gives
+Countable completeness and null singletons suffice in Lemma 4.2. Lemma 4.3 gives
 `I.Null (exceptional I c i B F)` for every finite `F`. In Theorem 4.4, `isClub_finiteClosurePoints` gives the club of closure points of the coding
 bijection. Normality gives `κ ∖ C ∈ I` and the null diagonal union of the exceptional sets.
-For `B = ⋃ n, B n`, the conclusion gives `X ⊆ B` and `B ∖ X ∈ I`.
+Let `B = ⋃ n, B n`. Theorem 4.4 gives `X ⊆ B` and `B ∖ X ∈ I`.
 
 In Theorem 4.1, the same `i, X` give $|\Gamma_i^X(F)|=\kappa$ and, when `I` is normal,
-$\Gamma_i^X(F)\in I^+$. In particular, $\Gamma_i^X(\varnothing)=X$. The component theorems
-`Extraction.common_neighbors_normal` and `Extraction.common_neighbors` also hold
-with uncountability alone as the cardinal hypothesis.
+$\Gamma_i^X(F)\in I^+$. In particular, $\Gamma_i^X(\varnothing)=X$. For `Extraction.common_neighbors_normal` and
+`Extraction.common_neighbors`, the cardinal hypothesis is $ℵ₀<κ$.
 In Propositions 2.1–2.2 the deletion ideal is transported along
 `Extraction.increasingEnumeration`. In Lemma 6.5 an `n`-family at coordinate
-`ξ` is a function on increasing `n`-tuples above `ξ`. The proof gives an
-ultrapower `B` of the coefficient group `A`, preserves the error bound `N`,
-and gives the induction in `B/A`. The result holds for any nonempty linear
+`ξ` is a function on increasing `n`-tuples above `ξ`. Let `B` be the ultrapower of the coefficient group `A` in the proof.
+The error bound in `B` is the same `N`. The induction is in `B/A`. The result holds for any nonempty linear
 order without a maximum.
 
 In §2 the graph is a forcing name, and `Name.ForcesMem` is atomic forcing for
-recursive names. Lemmas 2.3 and 2.5 use the ground restrictions of (2.1):
-if a condition forces a ground graph of size at most λ into the name, its
-common neighborhood is stationary. Lemma 2.4 includes all intersections
+recursive names. In Lemmas 2.3 and 2.5, suppose a condition forces a ground graph
+of size at most λ to be a subset of the named graph. By (2.1), the common
+neighborhood of the ground graph is stationary. Lemma 2.4 includes all intersections
 of fewer than κ sets below the chosen condition. In Lemma 5.5 the internal
 subsets and sequences are ZF sets. `Forcing.local_extraction` gives the result for a countably closed model of ZFC⁻.
 The ordinal pairing and the finite-subset coding bijection are in the model.
@@ -205,7 +203,7 @@ membership formula defining $H(κ^+)$. For each ordinal label and condition the 
 chooses one active subname. Recursion on names gives the hereditary bound, and antichain
 mixing gives equality at the top condition.
 In Lemma 3.3, `Levy.Cut.iso` gives restriction and union at the cut κ. Its graph is in N.
-The proof of `hereditary_conditions` uses the union of the bounded stages below κ.
+In `hereditary_conditions` the forcing is the union of its bounded stages below κ.
 `Levy.Embedding.lift` gives (3.4) for G generic over both M and N and H generic over N[G].
 `Levy.ofUltrapower` gives the elementary embedding from the well-founded ultrapower.
 `Levy.chainCondition` gives the κ-chain condition for the ground collapse.
@@ -230,9 +228,9 @@ In Theorem 6.6 the signed subdivision and chain homotopy satisfy (6.4)–(6.5).
 For the cover by initial segments with finitely supported sections,
 `Coherence.Cech.classHom` sends a coherent $n$-family $Φ$ to $[dΦ]$.
 Its kernel is the group of trivial families, and it is surjective in every positive degree.
-For every open cover and every cocycle with locally constant coefficients,
-`Coherence.CoverCech.exact_on_refinement` gives a primitive on an open refinement under the
-partition hypothesis in the same positive degree. Thus, the Čech cohomology group is zero.
+Assume the partition hypothesis in degree $n>0$. For every open cover and every
+$n$-cocycle with locally constant coefficients, `Coherence.CoverCech.exact_on_refinement`
+gives a primitive on an open refinement. Thus, the Čech cohomology group is zero.
 Integration gives a split injection from the finite-support group into the Čech group with locally
 constant coefficients, with the jump homomorphism as retraction. In §7 the injection gives
 the degree-two nonvanishing assertion for every nonzero abelian group in the ambient generic extension.
@@ -250,7 +248,7 @@ power $T(Φ)^η$ for $0<η<κ$ is $<κ$-distributive and preserves the regularit
 For every uncountable cardinal $κ$, `Square.Jensen.level_eq_godel_ord` gives
 $J_κ=L_κ$, and `Square.Jensen.mem_level_iff_hereditary` gives $J_κ=H_κ∩L$.
 
-`Square.Jensen.aux_omega_mul` gives $S_{ω·α}=J_α$.
+`Square.Jensen.aux_omega_mul` gives $S_{ωα}=J_α$.
 `Square.Jensen.Auxiliary.realize_in_level` gives the uniform Σ₁ definition of the auxiliary hierarchy in $J_α$.
 
 In Jensen’s Lemma 2.4, `Square.Jensen.CanonicalOrder.wellOrder` gives the canonical well-order of each $J_α$.
@@ -265,7 +263,7 @@ For every transitive $a$ and every Σ₁-elementary $j:a→J_α$, `Square.Jensen
 `Square.Jensen.strongAdmissible_iff` gives the three conditions in Jensen's Lemma 2.13 for $α>0$.
 `Square.Constructible.wellOrder` gives a constructible ordinal enumeration of every constructible set.
 
-In Jensen's hierarchy, `Square.Jensen.universeJ_eq_universeL` gives $J=L$, and `Square.Jensen.ordinal_mem_level` gives $\mathrm{Ord}∩J_α=ω·α$.
+In Jensen's hierarchy, `Square.Jensen.universeJ_eq_universeL` gives $J=L$, and `Square.Jensen.ordinal_mem_level` gives $\mathrm{Ord}∩J_α=ωα$.
 `Square.ElementaryLimit.collapse_top` gives $j_i(θ_i)=\sup_j θ_j$ in the transitive direct limit.
 `Square.Jensen.exists_level_of_elementarilyEquivalent` gives a J-level for the transitive
 collapse of the elementary direct limit. `Square.ElementaryLimit.witness_in_L` gives the common witness in $L$.
@@ -274,7 +272,9 @@ sequence and elementary maps in Jensen's construction.
 `Square.Jensen.least_witness_collapse` gives the least witness after collapse.
 `Square.Jensen.Hull.hull_least` gives the least elementary hull with transitive intersection with α.
 `Square.Jensen.WitnessHulls.limit` gives the elementary collapse and coherent club row at each limit point.
-The huge-cardinal construction cited in Corollary 8.2 and the lower consistency bound of Corollary 8.5 remain.
+For Corollary 8.2 the hypothesis in Lean is the existence of the ideals in the Eskew–Hayut model.
+For the lower bound in Corollary 8.5, `Square.corollary_8_5_regular_no_square` gives regularity
+of $ω₂$ and $ω₅$ in $L$ and failure of square at both ordinals in $V$.
 
 -/
 

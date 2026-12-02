@@ -16,8 +16,8 @@ theorem chainCondition_in (v : ZFCMinus V) (pw : HasPowerSet V) (H : StrongLimit
     (stage_small_in v H hκ.1 hlt hk ((ground_mem_iff_sequences v pw hκ hk hlt).2 seq)
       (ZFSet.mem_range.2 ⟨a,rfl⟩))) A hA
 
-/-- In the extension, θ raised to powers less than ν is still less than κ.
-All the graphs inject into the single ground power set of ν × θ. -/
+/-- In the extension, θ raised to any power below ν is less than
+κ. The graphs inject into the ground power set of ν × θ. -/
 theorem powerlt_of_ordinalSequences (v : ZFCMinus V) (H : StrongLimitIn V κ) (hκ : ℵ₀ ≤ κ)
     (hlt : ν < κ) (hk : ordinalSet κ ∈ V) (seq : HasOrdinalSequences V ν κ)
     {θ : Cardinal.{u}} (hθ : θ < κ) : θ ^< ν < κ := by

@@ -33,9 +33,9 @@ theorem DenseInAlgebra.denseOn {I : Order.Ideal A} [I.IsProper] {D : Set A}
       exact hanti n)
     exact ⟨d,⟨d,hd,rfl⟩,fun n => he n ▸ hl n⟩
 
-/-- The ideal hypotheses from Lemmas 5.3(1,2) used in Lemma 5.5. The internal
-completeness hypothesis is only needed at ω. Internal sequences are set-theoretic
-function graphs in the class. -/
+/-- The hypotheses on the ideal in Lemma 5.5 from Lemma
+5.3(1)–(2), with countable internal completeness.
+The graphs of internal sequences are in the class. -/
 structure LocalIdealProperties [LinearOrder K] (v : K → ZFSet.{u}) (W : Set ZFSet.{u})
     {A : BooleanSubalgebra (Set K)} (I : Order.Ideal A) : Prop where
   bounded : ∀ a : A, (∃ b : K, ∀ x ∈ a.1, x < b) → a ∈ I
@@ -52,9 +52,9 @@ abbrev subsets {κ : Cardinal.{u}} (hW : SeparationReplacement W)
     (hκ : subsetCode (ordinalValue (K := κ.ord.toType)) univ ∈ W) :
     BooleanSubalgebra (Set κ.ord.toType) := internalAlgebra hW.toSetOperations ordinalValue_injective hκ
 
-/-- The extraction of Lemma 5.5 on actual internal subsets and actual internal
-colorings, using Separation and Replacement for the stated set operations and
-two bijections whose graphs are in the class. -/
+/-- Lemma 5.5 for internal subsets and colorings, under
+Separation and Replacement for the set operations
+and with the graphs of both bijections in the class. -/
 theorem extraction_for_internal_sets {κ : Cardinal.{u}} (hreg : κ.IsRegular) (hu : ℵ₀ < κ)
     (hW : SeparationReplacement W)
     (hκ : subsetCode (ordinalValue (K := κ.ord.toType)) univ ∈ W) (hω : ClosedOmega W)
